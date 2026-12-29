@@ -1,0 +1,84 @@
+.input-type-1 {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  &__label {
+    width: fit-content;
+    color: var(--main-black_40, #171A16);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 120%;
+    i {
+      font-style: normal;
+      color: var(--gray-50, #A5AEA1);
+    }
+  }
+  &__input {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    color: var(--main-black_40, #171A16);
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 150%;
+    border-radius: 12px;
+    border: 1px solid var(--gray-30, #D5DAD1);
+    &.error {
+      border-color: var(--main-error, #B3443B);
+      color: var(--main-error, #B3443B);
+      & + .error-message {
+        display: block;
+      }
+    }
+    @media (max-width: 991px) {
+      height: 48px;
+      min-height: 48px;
+      padding: 12px;
+      font-size: 16px;
+      line-height: 150%;
+    }
+  }
+  &-password {
+    .input-type-1__input {
+      padding-right: 54px;
+    }
+    &__btn {
+      position: absolute;
+      bottom: 14px;
+      right: 20px;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: flex;
+      background-image: url('../img/input-type-1-password/eye.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-color: transparent;
+    }
+  }
+
+  .error-message {
+    display: none;
+    color: var(--main-error, #B3443B);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: normal;
+    @media (max-width: 991px) {
+      font-size: 13px;
+    }
+  }
+
+  &__desc {
+    color: var(--gray-70, #6E786C);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 140%;
+  }
+}

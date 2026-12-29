@@ -1,0 +1,63 @@
+.seo-text {
+  .section-title {
+    margin-bottom: 44px;
+    @media (max-width: 1550px) {
+      margin-bottom: 32px;
+    }
+  }
+  &__text {
+    color: var(--main-black_40, #171A16);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 135%;
+    letter-spacing: 0.18px;
+    @media (max-width: 1550px) {
+      font-size: 17px;
+      letter-spacing: 0.17px;
+    }
+    @media (max-width: 991px) {
+      font-size: 16px;
+      letter-spacing: 0.16px;
+    }
+
+    p,
+    ul,
+    ol,
+    li {
+      margin-top: 0;
+      margin-bottom: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+
+    > *:not(:last-child),
+    li:not(:last-child) {
+      margin-bottom: 28px;
+      @media (max-width: 1550px) {
+        margin-bottom: 24px;
+      }
+      @media (max-width: 991px) {
+        margin-bottom: 20px;
+      }
+    }
+
+    ul,
+    ol {
+      padding-left: 1.35em;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li::marker {
+      color: inherit;
+    }
+  }
+}

@@ -1,0 +1,118 @@
+$create-step-max: 24;
+
+.create-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--main-salvia_50, #657E54);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 991px) {
+    gap: 8px;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex: 1 0 112px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 112px;
+
+    @media (max-width: 991px) {
+      gap: 8px;
+    }
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 15.5px;
+      left: 42px;
+      right: 0;
+      height: 1px;
+      background-color: var(--gray-30, #D5DAD1);
+
+      @media (max-width: 991px) {
+        top: 13.5px;
+        left: 36px;
+      }
+    }
+
+    .number {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 1000px;
+      background-color: var(--gray-10, #F4F5F1);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 16px 16px;
+      color: var(--gray-70, #6E786C);
+      font-size: 14px;
+      font-weight: 200;
+      line-height: normal;
+
+      @media (max-width: 991px) {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    .name {
+      width: 100%;
+      color: var(--gray-70, #6E786C);
+      font-size: 14px;
+      font-weight: 200;
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+  }
+
+  @for $step from 1 through $create-step-max {
+    &.step-#{$step} > .create-step__item:nth-child(#{$step}) {
+      .number {
+        background-color: var(--main-salvia_50, #657E54);
+        color: var(--main-white, #FFF);
+      }
+
+      .name {
+        color: var(--main-black_40, #171A16);
+        font-weight: 400;
+      }
+    }
+
+    &.step-#{$step}-completed > .create-step__item:nth-child(#{$step}) {
+      &::before {
+        background-color: var(--main-salvia_30, #9AAE89);
+      }
+
+      .number {
+        background-color: var(--main-salvia_10, #CAD3BE);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M13.3336 4L6.00097 11.3328L2.66797 7.99971' stroke='%23657E54' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+        color: transparent;
+      }
+
+      .name {
+        color: var(--main-black_40, #171A16);
+        font-weight: 200;
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+.about {
+  overflow: hidden;
+  padding: 196px 0;
+  background-color: var(--gray-10);
+
+  @media (max-width: 1300px) {
+    padding: 156px 0;
+  }
+
+  @media (max-width: 991px) {
+    padding: 132px 0;
+  }
+
+  > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 44px;
+
+    @media (max-width: 1300px) {
+      row-gap: 32px;
+    }
+
+    @media (max-width: 991px) {
+      row-gap: 28px;
+    }
+  }
+
+  .section-title {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  &__content {
+    position: relative;
+    min-width: 0;
+  }
+
+  // Сетка и растворение краёв в одном боксе: текст может расти, орнамент остаётся у блока.
+  &__content::before,
+  &__content::after {
+    pointer-events: none;
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 681px;
+    height: 548px;
+    right: 54px;
+    top: calc(50% - 12.5px);
+    transform: translateY(-50%);
+    pointer-events: none;
+
+    @media (max-width: 1300px) {
+      right: 0;
+      top: calc(50% + 0.5px);
+    }
+
+    @media (max-width: 991px) {
+      width: calc(100% + 32px);
+      height: auto;
+      aspect-ratio: 681 / 548;
+      left: -16px;
+      right: auto;
+      top: auto;
+      bottom: 0;
+      // Вынос равен нижнему паддингу секции, нижний край сетки доходит до края блока.
+      transform: translateY(132px);
+    }
+  }
+
+  &__content::before {
+    // В макете у группы орнамента opacity 0.1, в файле линии чёрные.
+    background: url("../img/about/bg.svg") center bottom / 100% auto no-repeat;
+    opacity: 0.1;
+  }
+
+  &__content::after {
+    background:
+      linear-gradient(to bottom, var(--gray-10) 0%, transparent 41%),
+      linear-gradient(to top, var(--gray-10) 0%, transparent 44%),
+      linear-gradient(to right, var(--gray-10) 0%, transparent 35%),
+      linear-gradient(to left, var(--gray-10) 0%, transparent 32%);
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    font-family: var(--font-family);
+    font-weight: 200;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: 0.2px;
+    // Токен макета black. В палитре проекта чистого чёрного нет.
+    color: #000;
+
+    @media (max-width: 1300px) {
+      width: 1020px;
+      max-width: 100%;
+      font-size: 18px;
+      letter-spacing: 0.18px;
+    }
+
+    p {
+      box-sizing: border-box;
+      min-width: 0;
+      padding-right: 8px;
+      overflow-wrap: break-word;
+      margin-bottom: 24px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    span {
+      padding: 0 4px;
+      border-radius: 8px;
+      background-color: var(--main-cham-30);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+  }
+}

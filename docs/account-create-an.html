@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет</title>
+  <link rel="preload" href="fonts/Geologica-Light.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="fonts/Geologica-ExtraLight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Unbounded-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cygre-book.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /*
+      @font-face в шапке, сразу после preload: браузер начинает качать woff2
+      до style.css и не скачивает файл второй раз (url и crossorigin совпадают).
+      Запасной Arial подогнан по метрикам кириллицы, поэтому подмена почти не двигает текст.
+    */
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-Light.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-ExtraLight.woff2") format("woff2");
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Unbounded";
+      src: url("fonts/Unbounded-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Cygre Book";
+      src: url("fonts/cygre-book.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 300;
+      font-style: normal;
+      size-adjust: 106.91%;
+      ascent-override: 91.2%;
+      descent-override: 25.72%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 200;
+      font-style: normal;
+      size-adjust: 104.92%;
+      ascent-override: 92.93%;
+      descent-override: 26.21%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Unbounded Fallback";
+      src: local("Arial");
+      font-weight: 500;
+      font-style: normal;
+      size-adjust: 142.88%;
+      ascent-override: 56.34%;
+      descent-override: 13.65%;
+      line-gap-override: 13.3%;
+    }
+
+    @font-face {
+      font-family: "Cygre Fallback";
+      src: local("Arial");
+      font-weight: 400;
+      font-style: normal;
+      size-adjust: 103.9%;
+      ascent-override: 77%;
+      descent-override: 19.25%;
+      line-gap-override: 8.66%;
+    }
+
+    :root {
+      --font-family: "Geologica", "Geologica Fallback", sans-serif;
+      --second-family: "Unbounded", "Unbounded Fallback", sans-serif;
+      --third-family: "Cygre Book", "Cygre Fallback", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+    }
+  </style>
+  <link href="css/normalize.min.css?_v=20261202130116" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20261202130116" rel="stylesheet">
+  <link href="css/style.css?_v=20261202130116" rel="stylesheet">
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20261202130116"></script>
+  
+  <script src="js/jquery-3.7.1.min.js?_v=20261202130116" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20261202130116" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20261202130116" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20261202130116" defer></script>
+  <script src="js/fslightbox.js?_v=20261202130116" defer></script>
+  <script type="module" src="js/imgLazy.js?_v=20261202130116" defer></script>
+  <script type="module" src="js/main.js?_v=20261202130116"></script>
+  <!--<picture><source data-srcset="img/..." srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  img-lazy data-src="img/..." alt="..." ></picture>разметка для того чтобы картинка загружалась с оптимизацией только когда попадает в облость видимости при загрузке на img добавляется класс .Load при успехе удаляется при ошибке загрузки добаляется класс .load--error-->
+</head>
+
+
+<body>
+  <header class="header" id="header">
+  <div class="container">
+    <div class="header__line">
+      <div class="header__group-left">
+        <div class="header__logo">
+          <div class="logo">
+            <a href="#" class="logo__link">
+              <img class="Load" img-lazy data-src="img/logo/desktop_logo.svg" alt="logo">
+            </a>
+          </div>
+        </div>
+
+        <div class="header__group-btn">
+          <a href="#" class="link-main">
+            <span class="text">Инвесторам</span>
+          </a>
+          <a href="#" class="link-main">
+            <span class="text">Бизнесу</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="header__menu js-burger-menu">
+        <button class="header__menu-close js-burger-menu-close btn-reset">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <use href="img/sprite.svg#closeMenu"></use>
+          </svg>
+        </button>
+        <div class="header__menu-scroll custom-scroll js-custom-scroll">
+          <div class="custom-scroll__viewport" tabindex="0">
+            <nav class="header__nav top-nav">
+              <ul class="list-top-nav list-reset">
+                <li>
+                  <a href="#" class="link-top-nav">О платформе</a>
+                </li>
+                <li>
+                  <a href="#" class="link-top-nav">Как это работает?</a>
+                </li>
+                <li>
+                  <a href="#" class="link-top-nav">Пользователю</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="mobile-hide mobile-group-links">
+              <a href="#" class="link-login js-open-modal" data-modal="entr-registr">
+                <span class="text">Войти</span>
+              </a>
+              <a href="#" class="link-addan">
+                <span class="text">Добавить объявление</span>
+              </a>
+            </div>
+
+            <div class="header__menu-footer">
+              <div class="box-contacts">
+                <a href="tel:+74955212231" class="link-phone">
+                  + 7 (495) 521-22-31
+                </a>
+                <a href="mailto:info@lidinvest.ru" class="link-email">
+                  info@lidinvest.ru
+                </a>
+                <div class="social-links">
+                  <a href="#" class="link-social">
+                    <img class="Load" img-lazy data-src="img/link-social/tg.svg" alt="tg">
+                  </a>
+                  <a href="#" class="link-social">
+                    <img class="Load" img-lazy data-src="img/link-social/mx.svg" alt="mx">
+                  </a>
+                  <a href="#" class="link-social">
+                    <img class="Load" img-lazy data-src="img/link-social/vk.svg" alt="vk">
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="custom-scroll__track" aria-hidden="true">
+            <div class="custom-scroll__thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header__group-right">
+        <button class="burger btn-reset js-burger-btn">
+          <span class="svg">
+            <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+              <use href="img/sprite.svg#burger"></use>
+            </svg>
+          </span>
+          <span class="text">Меню</span>
+        </button>
+
+        <a href="#" class="link-login js-open-modal" data-modal="entr-registr">
+          <span class="svg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <use href="img/sprite.svg#login"></use>
+            </svg>
+          </span>
+          <span class="text">Войти</span>
+        </a>
+
+        <a href="#" class="link-addan">
+          <span class="svg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <use href="img/sprite.svg#addan"></use>
+            </svg>
+          </span>
+          <span class="text">Добавить объявление</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+  <main class="main">
+
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="breadcrumbs__wrapper">
+          <a href="/" class="breadcrumbs__item">Главная</a>
+          <span class="breadcrumbs__item">Личный кабинет</span>
+        </div>
+        <div class="breadcrumbs__back">
+          <a href="#" class="breadcrumbs__back-link">
+            <span class="svg">
+              <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                <use href="img/sprite.svg#arrowBack"></use>
+              </svg>
+            </span>
+            <span class="text">Вернуться назад</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="line-title">
+      <div class="container">
+        <div class="line-title__wrapper">
+          <h1>Личный кабинет</h1>
+        </div>
+      </div>
+    </div>
+    
+    <section class="section account pb-196">
+      <div class="container">
+        <div class="account__content">
+          <aside class="account__aside">
+
+            <nav class="account-menu custom-scroll-horizontal js-custom-scroll-horizontal" aria-label="Разделы личного кабинета">
+              <div class="custom-scroll-horizontal__viewport" tabindex="0">
+                <div class="account-menu__list">
+                  <a href="#" class="account-menu__item active">
+                    <span class="text">Мои данные</span>
+                  </a>
+                  <a href="#" class="account-menu__item">
+                    <span class="text">Мои объявления</span>
+                  </a>
+                  <a href="#" class="account-menu__item">
+                    <span class="text">Создать объявление</span>
+                  </a>
+                  <a href="#" class="account-menu__item">
+                    <span class="text">Центр поддержки </span>
+                  </a>
+                </div>
+              </div>
+              <div class="custom-scroll-horizontal__track" aria-hidden="true">
+                <div class="custom-scroll-horizontal__thumb"></div>
+              </div>
+            </nav>
+
+          </aside>
+          <div class="account__body">
+            <div class="account-main create-an">
+              <div class="account-main__box">
+                <h2 class="account-main__title">Создать объявление</h2>
+                <div class="account-main__box-btn-save">
+                  <button class="btn-type-save btn-reset" type="button">
+                    <span class="text">Сохранить черновик</span>
+                  </button>
+                </div>
+                <div class="create-step step-1"><!-- на активный шаг добавляем класс (например step-1) step-...; на пройденный шаг добавляем класс (например step-1-completed) step-...-completed -->
+                  <div class="create-step__item">
+                    <span class="number">1</span>
+                    <span class="name">Тип объявления</span>
+                  </div>
+                  <div class="create-step__item">
+                    <span class="number">2</span>
+                    <span class="name">Основные сведения</span>
+                  </div>
+                  <div class="create-step__item">
+                    <span class="number">3</span>
+                    <span class="name">Финансы</span>
+                  </div>
+                  <div class="create-step__item">
+                    <span class="number">4</span>
+                    <span class="name">Материалы</span>
+                  </div>
+                  <div class="create-step__item">
+                    <span class="number">5</span>
+                    <span class="name">Предпросмотр</span>
+                  </div>
+                  <div class="create-step__item">
+                    <span class="number">6</span>
+                    <span class="name">Модерация</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-1">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Шаг 1. Тип объявления</h3>
+                  <p>Выберите один вариант. От него зависит состав объявления.</p>
+                </div>
+
+                <div class="list-radio-btn">
+                  <label class="radio-type-2">
+                    <input type="radio" class="radio-type-2__input" name="step-1" value="1">
+                    <span class="radio-type-2__radio"></span>
+                    <span class="radio-type-2__text">Продажа бизнеса</span>
+                  </label>
+
+                  <label class="radio-type-2">
+                    <input type="radio" class="radio-type-2__input" name="step-1" value="2">
+                    <span class="radio-type-2__radio"></span>
+                    <span class="radio-type-2__text">Покупка бизнеса</span>
+                  </label>
+
+                  <label class="radio-type-2">
+                    <input type="radio" class="radio-type-2__input" name="step-1" value="3">
+                    <span class="radio-type-2__radio"></span>
+                    <span class="radio-type-2__text">Продажа доли в бизнесе</span>
+                  </label>
+
+                  <label class="radio-type-2">
+                    <input type="radio" class="radio-type-2__input" name="step-1" value="4">
+                    <span class="radio-type-2__radio"></span>
+                    <span class="radio-type-2__text">Покупка доли в бизнесе</span>
+                  </label>
+
+                  <label class="radio-type-2">
+                    <input type="radio" class="radio-type-2__input" name="step-1" value="5" checked="">
+                    <span class="radio-type-2__radio"></span>
+                    <span class="radio-type-2__text">Продажа франшизы</span>
+                  </label>
+
+                  <label class="radio-type-2">
+                    <input type="radio" class="radio-type-2__input" name="step-1" value="6">
+                    <span class="radio-type-2__radio"></span>
+                    <span class="radio-type-2__text">Покупка франшизы</span>
+                  </label>
+
+                  <label class="radio-type-2">
+                    <input type="radio" class="radio-type-2__input" name="step-1" value="7">
+                    <span class="radio-type-2__radio"></span>
+                    <span class="radio-type-2__text">Поиск инвестора/партнера</span>
+                  </label>
+
+                </div>
+
+                <div class="account-main__desc">
+                  <p>Для продажи франшизы на следующем потребуется следующая информация: паушальный взнос, условия роялти и сведения о поддержке партнёра.</p>
+                </div>
+                
+
+              </div>
+
+              <div class="account-main__box step step-2">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Шаг 2. Основные сведения</h3>
+                  <p>Эти данные будут видны в опубликованном объявлении.</p>
+                </div>
+
+                <div class="form-type-5">
+                  <div class="form-type-5__group-input-1">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Введите ИНН*</span>
+                      <input type="text" class="input-type-1__input" placeholder="12332232">
+                    </label>
+                  </div>
+                  <div class="form-type-5__group-input-2">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Юридический адрес*</span>
+                      <input type="text" class="input-type-1__input" placeholder="г. Екатеринбург">
+                    </label>
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Фактический адрес</span>
+                      <input type="text" class="input-type-1__input" placeholder="Фактический адрес">
+                    </label>
+                  </div>
+                  <div class="form-type-5__group-input-2">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">КПП</span>
+                      <input type="text" class="input-type-1__input" placeholder="Введите КПП">
+                    </label>
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">ОГРН</span>
+                      <input type="text" class="input-type-1__input" placeholder="Введите ОГРН">
+                    </label>
+                  </div>
+                  <div class="form-type-5__group-input-3">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Контактное лицо *</span>
+                      <input type="text" class="input-type-1__input" placeholder="Константин Михайлович">
+                    </label>
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Телефон для связи *</span>
+                      <input type="text" class="input-type-1__input" placeholder="+7 900 850-50-05">
+                    </label>
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Эл. адрес *</span>
+                      <input type="text" class="input-type-1__input" placeholder="m_konts85@yandex.ru">
+                    </label>
+                  </div>
+                </div>
+
+                
+
+                
+              </div>
+
+              <div class="account-main__box step step-2">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Описание</h3>
+                </div>
+                <div class="form-type-5">
+                  <div class="form-type-5__group-input-1">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Название *</span>
+                      <input type="text" class="input-type-1__input" placeholder="Название">
+                    </label>
+                  </div>
+                  <div class="form-type-5__group-input-1">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Краткое описание *</span>
+                      <input type="text" class="input-type-1__input" placeholder="Краткое описание">
+                      <span class="input-type-1__desc">Краткое описание отображается в списке объявлений.</span>
+                    </label>
+                  </div>
+                  <div class="form-type-5__group-input-1">
+                    <label class="textarea-type-1">
+                      <span class="textarea-type-1__label">Полное описание *</span>
+                      <textarea class="textarea-type-1__textarea" placeholder="Полное описание"></textarea>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-2">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Параметры сделки</h3>
+                </div>
+                <div class="form-type-5">
+                  <div class="form-type-5__group-input-2">
+                    <div class="drop-down-type-5 js-drop-down-type-3">
+                      <span class="drop-down-type-5__label">Отрасль *</span>
+                      <button class="drop-down-type-5__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="1">
+                        <span class="text">Финансы и банки</span>
+                        <span class="svg">
+                          <svg width="11" height="6" viewBox="0 0 11 6" fill="none">
+                            <use href="img/sprite.svg#alertDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <div class="drop-down-type-5__opations js-drop-down-type-3-opations">
+                        <div class="custom-scroll js-custom-scroll drop-down-type-5__scroll">
+                          <div class="custom-scroll__viewport" tabindex="0">
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="1">
+                              <span class="text">Финансы и банки</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="2">
+                              <span class="text">Финансы и банки 2</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="3">
+                              <span class="text">Финансы и банки 3</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="4">
+                              <span class="text">Финансы и банки 4</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="5">
+                              <span class="text">Финансы и банки 5</span>
+                            </button>
+                          </div>
+                          <div class="custom-scroll__track" aria-hidden="true">
+                            <div class="custom-scroll__thumb"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="drop-down-type-5 js-drop-down-type-3">
+                      <span class="drop-down-type-5__label">Тип сделки *</span>
+                      <button class="drop-down-type-5__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="1">
+                        <span class="text">Договор коммерческой концессии</span>
+                        <span class="svg">
+                          <svg width="11" height="6" viewBox="0 0 11 6" fill="none">
+                            <use href="img/sprite.svg#alertDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <div class="drop-down-type-5__opations js-drop-down-type-3-opations">
+                        <div class="custom-scroll js-custom-scroll drop-down-type-5__scroll">
+                          <div class="custom-scroll__viewport" tabindex="0">
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="1">
+                              <span class="text">Договор коммерческой концессии</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="2">
+                              <span class="text">Договор коммерческой концессии 2</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="3">
+                              <span class="text">Договор коммерческой концессии 3</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="4">
+                              <span class="text">Договор коммерческой концессии 4</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="5">
+                              <span class="text">Договор коммерческой концессии 5</span>
+                            </button>
+                          </div>
+                          <div class="custom-scroll__track" aria-hidden="true">
+                            <div class="custom-scroll__thumb"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-type-5__group-input-2">
+                    <div class="drop-down-type-5 js-drop-down-type-3">
+                      <span class="drop-down-type-5__label">Регион *</span>
+                      <button class="drop-down-type-5__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="1">
+                        <span class="text">Свердловская область</span>
+                        <span class="svg">
+                          <svg width="11" height="6" viewBox="0 0 11 6" fill="none">
+                            <use href="img/sprite.svg#alertDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <div class="drop-down-type-5__opations js-drop-down-type-3-opations">
+                        <div class="custom-scroll js-custom-scroll drop-down-type-5__scroll">
+                          <div class="custom-scroll__viewport" tabindex="0">
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="1">
+                              <span class="text">Свердловская область</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="2">
+                              <span class="text">Свердловская область 2</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="3">
+                              <span class="text">Свердловская область 3</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="4">
+                              <span class="text">Свердловская область 4</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="5">
+                              <span class="text">Свердловская область 5</span>
+                            </button>
+                          </div>
+                          <div class="custom-scroll__track" aria-hidden="true">
+                            <div class="custom-scroll__thumb"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="drop-down-type-5 js-drop-down-type-3">
+                      <span class="drop-down-type-5__label">Город *</span>
+                      <button class="drop-down-type-5__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="1">
+                        <span class="text">Екатеринбург</span>
+                        <span class="svg">
+                          <svg width="11" height="6" viewBox="0 0 11 6" fill="none">
+                            <use href="img/sprite.svg#alertDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <div class="drop-down-type-5__opations js-drop-down-type-3-opations">
+                        <div class="custom-scroll js-custom-scroll drop-down-type-5__scroll">
+                          <div class="custom-scroll__viewport" tabindex="0">
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="1">
+                              <span class="text">Екатеринбург</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="2">
+                              <span class="text">Екатеринбург 2</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="3">
+                              <span class="text">Екатеринбург 3</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="4">
+                              <span class="text">Екатеринбург 4</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="5">
+                              <span class="text">Екатеринбург 5</span>
+                            </button>
+                          </div>
+                          <div class="custom-scroll__track" aria-hidden="true">
+                            <div class="custom-scroll__thumb"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-type-5__group-input-2">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Требуемая или предлагаемая сумма *</span>
+                      <input type="text" class="input-type-1__input" placeholder="5 855 000 ₽">
+                    </label>
+
+                    <div class="drop-down-type-5 js-drop-down-type-3">
+                      <span class="drop-down-type-5__label">Форма инвестирования *</span>
+                      <button class="drop-down-type-5__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="1">
+                        <span class="text">Собственные средства</span>
+                        <span class="svg">
+                          <svg width="11" height="6" viewBox="0 0 11 6" fill="none">
+                            <use href="img/sprite.svg#alertDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <div class="drop-down-type-5__opations js-drop-down-type-3-opations">
+                        <div class="custom-scroll js-custom-scroll drop-down-type-5__scroll">
+                          <div class="custom-scroll__viewport" tabindex="0">
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="1">
+                              <span class="text">Собственные средства</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="2">
+                              <span class="text">Собственные средства 2</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="3">
+                              <span class="text">Собственные средства 3</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="4">
+                              <span class="text">Собственные средства 4</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="5">
+                              <span class="text">Собственные средства 5</span>
+                            </button>
+                          </div>
+                          <div class="custom-scroll__track" aria-hidden="true">
+                            <div class="custom-scroll__thumb"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-type-5__group-input-1">
+
+                    <div class="drop-down-type-5 js-drop-down-type-3">
+                      <span class="drop-down-type-5__label">Организационно-правовая форма *</span>
+                      <button class="drop-down-type-5__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="1">
+                        <span class="text">Общество с ограниченной ответственностью (ООО)</span>
+                        <span class="svg">
+                          <svg width="11" height="6" viewBox="0 0 11 6" fill="none">
+                            <use href="img/sprite.svg#alertDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <div class="drop-down-type-5__opations js-drop-down-type-3-opations">
+                        <div class="custom-scroll js-custom-scroll drop-down-type-5__scroll">
+                          <div class="custom-scroll__viewport" tabindex="0">
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="1">
+                              <span class="text">Общество с ограниченной ответственностью (ООО)</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="2">
+                              <span class="text">Общество с ограниченной ответственностью (ООО) 2</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="3">
+                              <span class="text">Общество с ограниченной ответственностью (ООО) 3</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="4">
+                              <span class="text">Общество с ограниченной ответственностью (ООО) 4</span>
+                            </button>
+                            <button class="drop-down-type-5__option btn-reset js-drop-down-type-3-option" type="button" data-value="5">
+                              <span class="text">Общество с ограниченной ответственностью (ООО) 5</span>
+                            </button>
+                          </div>
+                          <div class="custom-scroll__track" aria-hidden="true">
+                            <div class="custom-scroll__thumb"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-2">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Условия франшизы</h3>
+                  <p>Обязательные сведения для типа объявления «Продажа франшизы».</p>
+                </div>
+                <div class="form-type-5">
+                  <div class="form-type-5__group-input-2">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Паушальный взнос *</span>
+                      <input type="text" class="input-type-1__input" placeholder="5 855 000 ₽">
+                    </label>
+
+                    <div class="form-type-5__radio-group">
+                      <span class="form-type-5__radio-group-label">Роялти *</span>
+                      <div class="form-type-5__radio-group-items">
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Роялти" value="yes" checked="">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Да</span>
+                        </label>
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Роялти" value="no">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Нет</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-type-5__group-input-1">
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Размер роялти *</span>
+                      <input type="text" class="input-type-1__input" placeholder="25% от ежемесячной выручки">
+                      <span class="input-type-1__desc">Укажите условия текстом: процент, фиксированный платёж, периодичность и другие условия.</span>
+                    </label>
+                  </div>
+                  <div class="form-type-5__group-input-2">
+
+                    <div class="form-type-5__radio-group">
+                      <span class="form-type-5__radio-group-label">Помощь в открытии *</span>
+                      <div class="form-type-5__radio-group-items">
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Помощь в открытии" value="yes" checked="">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Да</span>
+                        </label>
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Помощь в открытии" value="no">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Нет</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="form-type-5__radio-group">
+                      <span class="form-type-5__radio-group-label">Финансирование поставок *</span>
+                      <div class="form-type-5__radio-group-items">
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Финансирование поставок" value="yes" checked="">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Да</span>
+                        </label>
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Финансирование поставок" value="no">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Нет</span>
+                        </label>
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class="form-type-5__group-input-2">
+                    <div class="form-type-5__radio-group">
+                      <span class="form-type-5__radio-group-label">Обучение сотрудников и консультации *</span>
+                      <div class="form-type-5__radio-group-items">
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Обучение сотрудников и консультации" value="yes" checked="">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Да</span>
+                        </label>
+                        <label class="radio-type-1">
+                          <input type="radio" class="radio-type-1__input" name="Обучение сотрудников и консультации" value="no">
+                          <span class="radio-type-1__radio"></span>
+                          <span class="radio-type-1__text">Нет</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-3">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Шаг 3. Финансовые сведения</h3>
+                  <p>Все поля на этом шаге необязательные. Заполните доступные данные или пропустите шаг.</p>
+                </div>
+                <div class="form-type-5">
+                  <div class="form-type-5__group-input-2">
+
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Размер требуемых инвестиций <i>необязательно</i></span>
+                      <input type="text" class="input-type-1__input" placeholder="7 500 000 ₽">
+                    </label>
+
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Размер предполагаемой доли <i>необязательно</i></span>
+                      <input type="text" class="input-type-1__input" placeholder="5 855 000 ₽">
+                    </label>
+
+                  </div>
+                  <div class="form-type-5__group-input-1">
+                    
+                    <label class="textarea-type-1 small">
+                      <span class="textarea-type-1__label">Финансовые показатели <i>необязательно</i></span>
+                      <textarea class="textarea-type-1__textarea" placeholder="Финансовые показатели"></textarea>
+                    </label>
+
+                  </div>
+                  <div class="form-type-5__group-input-3">
+
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Выручка <i>необязательно</i></span>
+                      <input type="text" class="input-type-1__input" placeholder="1 200 000 ₽ в месяц">
+                    </label>
+
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Расходы <i>необязательно</i></span>
+                      <input type="text" class="input-type-1__input" placeholder="900 000 ₽ в месяц">
+                    </label>
+
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Чистая прибыль <i>необязательно</i></span>
+                      <input type="text" class="input-type-1__input" placeholder="300 000 ₽ в месяц">
+                    </label>
+
+                  </div>
+                  <div class="form-type-5__group-input-1">
+                    
+                    <label class="input-type-1">
+                      <span class="input-type-1__label">Срок окупаемости <i>необязательно</i></span>
+                      <input type="text" class="input-type-1__input" placeholder="25 месяцев">
+                    </label>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-4">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Шаг 4. Материалы объявления</h3>
+                  <p>Добавьте фотографии и при желании ссылку на видео.</p>
+                </div>
+
+                <!--
+                  Галерея: src/js/module/initMaterialsGallery.js, корень .js-materials-gallery.
+                  data-max — лимит файлов. Счётчик «N из M» скрипт переписывает сам.
+
+                  Как попадает файл:
+                  - кнопка «Выбрать изображения» открывает input[name="images[]"];
+                  - файл можно бросить на .js-materials-gallery-drop.
+                  Берутся только JPEG, PNG и WebP, каждый не больше 10 МБ, и только пока не достигнут data-max.
+
+                  Куда попадает файл:
+                  - новый файл скрипт клонирует из template.js-materials-gallery-template и ставит карточкой в конец .js-materials-gallery-list;
+                  - тот же файл записывается в input[name="images[]"]. После добавления, удаления и смены порядка скрипт заново собирает этот input: в нём только новые файлы, в текущем порядке карточек.
+                  - картинки, которые уже выведены в списке с сервера, в input[name="images[]"] не копируются. Их порядок — это порядок li.materials-gallery__item. Id уже сохранённых файлов нужно отдать своим полем внутри карточки.
+
+                  Первая карточка в списке — обложка. Бейдж и строку «Позиция N из M» скрипт переписывает после любого изменения. Порядок меняется перетаскиванием за .js-materials-gallery-grip, удаление — .js-materials-gallery-remove.
+                -->
+                <div class="materials-gallery js-materials-gallery" data-max="10">
+                  <div class="materials-gallery__head">
+                    <p class="materials-gallery__title">Изображения объявления</p>
+                    <p class="materials-gallery__count"><span class="js-materials-gallery-count">4</span> из <span class="js-materials-gallery-max">10</span></p>
+                  </div>
+
+                  <div class="materials-gallery__drop js-materials-gallery-drop">
+                    <svg class="materials-gallery__icon" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                      <use href="img/sprite.svg#cloudUpload"></use>
+                    </svg>
+                    <p class="materials-gallery__invite">Перетащите изображения сюда или выберите файлы</p>
+                    <button class="materials-gallery__choose btn-reset js-materials-gallery-choose" type="button">Выбрать изображения</button>
+                    <p class="materials-gallery__note">Допустимые форматы: JPEG, PNG, WebP. Рекомендуемый размер исходного файла — до 10 МБ</p>
+                    <!-- Сюда попадают только файлы, выбранные или перетащенные на этой странице. Уже сохранённые картинки сюда не пишутся. -->
+                    <input class="materials-gallery__input js-materials-gallery-input" type="file" name="images[]" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple tabindex="-1" aria-label="Выбрать изображения">
+                  </div>
+
+                  <!-- Уже сохранённые изображения выводить такими карточками. Порядок li — порядок в объявлении, первая карточка станет обложкой. -->
+                  <ul class="materials-gallery__list list-reset js-materials-gallery-list">
+                    <!-- <li class="materials-gallery__item">
+                      <div class="materials-gallery__thumb">
+                        <picture><source srcset="img/card-listing/1.webp" type="image/webp"><img class="materials-gallery__img" src="img/card-listing/1.jpg" alt="Изображение 1" draggable="false"></picture>
+                        <span class="materials-gallery__badge materials-gallery__badge--cover js-materials-gallery-badge">Обложка</span>
+                        <button class="materials-gallery__remove btn-reset js-materials-gallery-remove" type="button" aria-label="Удалить материал">
+                          <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+                            <use href="img/sprite.svg#trash2"></use>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="materials-gallery__meta">
+                        <button class="materials-gallery__grip btn-reset js-materials-gallery-grip" type="button" aria-label="Изменить порядок">
+                          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                            <use href="img/sprite.svg#gripVertical"></use>
+                          </svg>
+                        </button>
+                        <p class="materials-gallery__name">Изображение 1.jpg</p>
+                      </div>
+                      <p class="materials-gallery__position js-materials-gallery-position">Позиция 1 из 4</p>
+                    </li>
+                    <li class="materials-gallery__item">
+                      <div class="materials-gallery__thumb">
+                        <picture><source srcset="img/card-listing/1.webp" type="image/webp"><img class="materials-gallery__img" src="img/card-listing/1.jpg" alt="Изображение 2" draggable="false"></picture>
+                        <span class="materials-gallery__badge js-materials-gallery-badge">2</span>
+                        <button class="materials-gallery__remove btn-reset js-materials-gallery-remove" type="button" aria-label="Удалить материал">
+                          <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+                            <use href="img/sprite.svg#trash2"></use>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="materials-gallery__meta">
+                        <button class="materials-gallery__grip btn-reset js-materials-gallery-grip" type="button" aria-label="Изменить порядок">
+                          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                            <use href="img/sprite.svg#gripVertical"></use>
+                          </svg>
+                        </button>
+                        <p class="materials-gallery__name">Изображение 2.jpg</p>
+                      </div>
+                      <p class="materials-gallery__position js-materials-gallery-position">Позиция 2 из 4</p>
+                    </li>
+                    <li class="materials-gallery__item">
+                      <div class="materials-gallery__thumb">
+                        <picture><source srcset="img/card-listing/1.webp" type="image/webp"><img class="materials-gallery__img" src="img/card-listing/1.jpg" alt="Изображение 3" draggable="false"></picture>
+                        <span class="materials-gallery__badge js-materials-gallery-badge">3</span>
+                        <button class="materials-gallery__remove btn-reset js-materials-gallery-remove" type="button" aria-label="Удалить материал">
+                          <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+                            <use href="img/sprite.svg#trash2"></use>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="materials-gallery__meta">
+                        <button class="materials-gallery__grip btn-reset js-materials-gallery-grip" type="button" aria-label="Изменить порядок">
+                          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                            <use href="img/sprite.svg#gripVertical"></use>
+                          </svg>
+                        </button>
+                        <p class="materials-gallery__name">Изображение 3.jpg</p>
+                      </div>
+                      <p class="materials-gallery__position js-materials-gallery-position">Позиция 3 из 4</p>
+                    </li>
+                    <li class="materials-gallery__item">
+                      <div class="materials-gallery__thumb">
+                        <picture><source srcset="img/card-listing/1.webp" type="image/webp"><img class="materials-gallery__img" src="img/card-listing/1.jpg" alt="Изображение 4" draggable="false"></picture>
+                        <span class="materials-gallery__badge js-materials-gallery-badge">4</span>
+                        <button class="materials-gallery__remove btn-reset js-materials-gallery-remove" type="button" aria-label="Удалить материал">
+                          <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+                            <use href="img/sprite.svg#trash2"></use>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="materials-gallery__meta">
+                        <button class="materials-gallery__grip btn-reset js-materials-gallery-grip" type="button" aria-label="Изменить порядок">
+                          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                            <use href="img/sprite.svg#gripVertical"></use>
+                          </svg>
+                        </button>
+                        <p class="materials-gallery__name">Изображение 4.jpg</p>
+                      </div>
+                      <p class="materials-gallery__position js-materials-gallery-position">Позиция 4 из 4</p>
+                    </li> -->
+                  </ul>
+
+                  <!-- Образец новой карточки. На странице не показывается: скрипт клонирует его для каждого принятого файла. -->
+                  <template class="js-materials-gallery-template">
+                    <li class="materials-gallery__item">
+                      <div class="materials-gallery__thumb">
+                        <img class="materials-gallery__img" src="" alt="" draggable="false">
+                        <span class="materials-gallery__badge js-materials-gallery-badge"></span>
+                        <button class="materials-gallery__remove btn-reset js-materials-gallery-remove" type="button" aria-label="Удалить материал">
+                          <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+                            <use href="img/sprite.svg#trash2"></use>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="materials-gallery__meta">
+                        <button class="materials-gallery__grip btn-reset js-materials-gallery-grip" type="button" aria-label="Изменить порядок">
+                          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                            <use href="img/sprite.svg#gripVertical"></use>
+                          </svg>
+                        </button>
+                        <p class="materials-gallery__name js-materials-gallery-name"></p>
+                      </div>
+                      <p class="materials-gallery__position js-materials-gallery-position"></p>
+                    </li>
+                  </template>
+                </div>
+
+                <div class="account-main__desc">
+                  <p>Первое изображение станет обложкой. Перетаскивайте материалы за значок для изменения порядка.</p>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-4">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Видео</h3>
+                  <p>Можно добавить ссылку на VK Видео или Rutube. Это необязательно.</p>
+                </div>
+                <div class="form-type-5">
+                  <div class="form-type-5__group-input-1">
+                    <label class="input-type-1">
+                      <input type="text" class="input-type-1__input" placeholder="Вставьте ссылку на видео">
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-5">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Шаг 5. Предварительный просмотро</h3>
+                  <p>Можно добавить ссылку на VK Видео или Rutube. Это необязательно.</p>
+                </div>
+
+                <div class="box-warning">
+                  <p>Это предварительный просмотр, объявление ещё не опубликовано. Дата публикации и просмотры появятся после одобрения модератором.</p>
+                </div>
+
+                <div class="account-main__box-return">
+                  <button class="btn-return btn-reset">
+                    <span class="text">Вернуться к редактированию</span>
+                  </button>
+                </div>
+              </div>
+
+              <article class="card-listing step-5">
+                <div class="card-listing__box-save">
+                  <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                    <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                      <use href="img/sprite.svg#saveCard"></use>
+                    </svg>
+                  </a>
+                </div>
+                <a href="#" class="card-listing__swiper">
+                  <div class="swiper-listing-card swiper-container load">
+                    <div class="swiper-wrapper">
+                      <div class="swiper-slide">
+                        <div class="card-listing__img">
+                          <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                        </div>
+                      </div>
+                      <div class="swiper-slide">
+                        <div class="card-listing__img">
+                          <picture><source data-srcset="img/hero/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/hero/1.png" alt="img"></picture>
+                        </div>
+                      </div>
+                      <div class="swiper-slide">
+                        <div class="card-listing__img">
+                          <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                        </div>
+                      </div>
+                      <div class="swiper-slide">
+                        <div class="card-listing__img">
+                          <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="swiper-listing-card-pagination"></div>
+                  </div>
+                </a>
+                <div class="card-listing__box-info">
+                  <div class="card-listing__group-data-local-views">
+                    <span class="card-listing__data tag-top">10.09.2026</span>
+                    <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                    <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                  </div>
+                  <div class="card-listing__title">
+                    <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                  </div>
+                  <div class="card-listing__group-tags">
+                    <span class="tag-bt">Продажа бизнеса</span>
+                    <span class="tag-bt">Финансы и банки</span>
+                  </div>
+                </div>
+                <div class="card-listing__desc" tabindex="0">
+                  <div class="card-listing__desc-text">
+                    <p class="card-listing__desc-label">Описание</p>
+                    <div class="card-listing__desc-body">
+                      <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-listing__box-price-link">
+                  <div class="card-listing__top-price">
+                    <div class="card-listing__price">
+                      <span>Стоимость</span>
+                      <span class="invest">1 156.000.000 ₽</span>
+                    </div>
+                    <div class="card-listing__price">
+                      <span>Доля</span>
+                      <span class="invest">100%</span>
+                    </div>
+                  </div>
+                  <div class="card-listing__bottom-link">
+                    <a href="#" class="card-listing__link-more">
+                      <span class="text">Подробнее</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <div class="listing-detail__left step-5">
+                <div class="card-listing__box-save">
+                  <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                    <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                      <use href="img/sprite.svg#saveCard"></use>
+                    </svg>
+                  </a>
+                </div>
+                <div class="listing-detail__head">
+                  <div class="card-listing__group-data-local-views">
+                    <span class="card-listing__data tag-top">10.09.2026</span>
+                    <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                    <span class="card-listing__views tag-top">532</span>
+                  </div>
+                  <div class="card-listing__title">
+                    <h2 class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</h2>
+                  </div>
+                  <div class="card-listing__group-tags">
+                    <span class="tag-bt">Продажа бизнеса</span>
+                    <span class="tag-bt">Финансы и банки</span>
+                  </div>
+                </div>
+                <div class="listing-detail__box-swiper">
+                  <div class="swiper-listing-detail swiper-container load">
+                    <div class="swiper-wrapper">
+                      <div class="swiper-slide">
+                        <article class="card-listing-video js-box-video" data-video="https://vk.ru/video_ext.php?oid=-154334828&id=456240218&hd=4"><!-- data-video="video/video.mp4" --> <!-- data-video="https://vk.ru/video_ext.php?oid=-154334828&id=456240218&hd=4" -->
+                          <button class="card-listing-video__btn btn-reset js-box-video-btn" type="button" aria-label="Смотреть видео">
+                            <span class="card-listing-video__img">
+                              <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                            </span>
+                            <span class="svg">
+                              <svg width="48" height="36" viewBox="0 0 48 36" fill="none">
+                                <use href="img/sprite.svg#playVideo"></use>
+                              </svg>
+                            </span>
+                          </button>
+                        </article>
+                      </div>
+                      <div class="swiper-slide">
+                        <article class="card-listing-img">
+                          <a href="img/card-listing/1.jpg" class="card-listing-img__link" data-fslightbox="gallery">
+                            <span class="card-listing-img__img">
+                              <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                            </span>
+                          </a>
+                        </article>
+                      </div>
+                      <div class="swiper-slide">
+                        <article class="card-listing-img">
+                          <a href="img/card-listing/1.jpg" class="card-listing-img__link" data-fslightbox="gallery">
+                            <span class="card-listing-img__img">
+                              <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                            </span>
+                          </a>
+                        </article>
+                      </div>
+                      <div class="swiper-slide">
+                        <article class="card-listing-img">
+                          <a href="img/card-listing/1.jpg" class="card-listing-img__link" data-fslightbox="gallery">
+                            <span class="card-listing-img__img">
+                              <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                            </span>
+                          </a>
+                        </article>
+                      </div>
+                      <div class="swiper-slide">
+                        <article class="card-listing-img">
+                          <a href="img/card-listing/1.jpg" class="card-listing-img__link" data-fslightbox="gallery">
+                            <span class="card-listing-img__img">
+                              <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                            </span>
+                          </a>
+                        </article>
+                      </div>
+                      <div class="swiper-slide">
+                        <article class="card-listing-img">
+                          <a href="img/card-listing/1.jpg" class="card-listing-img__link" data-fslightbox="gallery">
+                            <span class="card-listing-img__img">
+                              <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                            </span>
+                          </a>
+                        </article>
+                      </div>
+                      <div class="swiper-slide">
+                        <article class="card-listing-img">
+                          <a href="img/card-listing/1.jpg" class="card-listing-img__link" data-fslightbox="gallery">
+                            <span class="card-listing-img__img">
+                              <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img"></picture>
+                            </span>
+                          </a>
+                        </article>
+                      </div>
+                    </div>
+                    <div class="swiper-btn-line-type-1">
+                      <div class="swiper-btn-line-type-1__group">
+                        <button class="btn-swiper-type-1 --prev btn-reset">
+                          <svg width="30" height="9" viewBox="0 0 30 9" fill="none">
+                            <use href="img/sprite.svg#arrBtnSwiperPrev"></use>
+                          </svg>
+                        </button>
+                        <button class="btn-swiper-type-1 --next btn-reset">
+                          <svg class="lg" width="46" height="9" viewBox="0 0 46 9" fill="none">
+                            <use href="img/sprite.svg#arrBtnSwiperNext"></use>
+                          </svg>
+                          <svg class="sm" width="30" height="9" viewBox="0 0 30 9" fill="none">
+                            <use href="img/sprite.svg#arrBtnSwiperNextSm"></use>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="listing-detail__desc">
+                  <div class="listing-detail__line-title">
+                    <h3 class="listing-detail__line-title-text">О компании</h3>
+                  </div>
+                  <div class="box-text">
+                    <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надёжность партнёров, а также получить доступ к их кредитной истории и финансовым отчётам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надёжным.</p>
+                    <p>С помощью нашего инструмента вы сможете минимизировать риски сотрудничества и принимать обоснованные решения на основе актуальной информации. Сервис подходит как для крупных компаний, так и для малого бизнеса, обеспечивая гибкие настройки под нужды каждого клиента.</p>
+                    <p>Кроме того, мы регулярно обновляем базу данных и внедряем новые функции, чтобы вы всегда имели доступ к самой свежей и точной информации. Наша команда поддержки готова помочь вам в любое время, обеспечивая комфорт и уверенность при работе с сервисом.</p>
+                  </div>
+                </div>
+                <div class="listing-detail__indicators">
+                  <div class="listing-detail__line-title">
+                    <h3 class="listing-detail__line-title-text">Показатели</h3>
+                  </div>
+    
+                  <ul class="list-indicators list-reset">
+                    <li>
+                      <article class="card-indicator">
+                        <div class="card-indicator__icon">
+                          <img class="Load" img-lazy data-src="img/card-indicator/1.svg" alt="svg">
+                        </div>
+                        <div class="card-indicator__content">
+                          <span class="card-indicator__title">Выручка за 2026 год</span>
+                          <span class="card-indicator__value">156.000.000 ₽</span>
+                        </div>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-indicator">
+                        <div class="card-indicator__icon">
+                          <img class="Load" img-lazy data-src="img/card-indicator/2.svg" alt="svg">
+                        </div>
+                        <div class="card-indicator__content">
+                          <span class="card-indicator__title">Текущее количество клиентов</span>
+                          <span class="card-indicator__value">120</span>
+                        </div>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-indicator">
+                        <div class="card-indicator__icon">
+                          <img class="Load" img-lazy data-src="img/card-indicator/3.svg" alt="svg">
+                        </div>
+                        <div class="card-indicator__content">
+                          <span class="card-indicator__title">Стадия проекта</span>
+                          <span class="card-indicator__value">Действующий бизнес</span>
+                        </div>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-indicator">
+                        <div class="card-indicator__icon">
+                          <img class="Load" img-lazy data-src="img/card-indicator/4.svg" alt="svg">
+                        </div>
+                        <div class="card-indicator__content">
+                          <span class="card-indicator__title">Срок окупаемости</span>
+                          <span class="card-indicator__value">от 3-ех лет</span>
+                        </div>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-indicator">
+                        <div class="card-indicator__icon">
+                          <img class="Load" img-lazy data-src="img/card-indicator/5.svg" alt="svg">
+                        </div>
+                        <div class="card-indicator__content">
+                          <span class="card-indicator__title">Численность сотрудников</span>
+                          <span class="card-indicator__value">18 человек в штате</span>
+                        </div>
+                      </article>
+                    </li>
+                  </ul>
+                </div>
+                <div class="listing-detail__footer">
+                  <div class="listing-detail__line-title">
+                    <h3 class="listing-detail__line-title-text">Дополнительно</h3>
+                  </div>
+    
+                  <ul class="list-additional list-reset">
+                    <li>
+                      <article class="card-additional">
+                        <span class="name">Финансирование поставок</span>
+                        <span class="value">Нет</span>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-additional">
+                        <span class="name">Обучение и консультации</span>
+                        <span class="value">Да</span>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-additional">
+                        <span class="name">Форма инвестирования</span>
+                        <span class="value">Собственные средства</span>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-additional">
+                        <span class="name">Форма инвестирования</span>
+                        <span class="value">Собственные средства</span>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-additional">
+                        <span class="name">Форма инвестирования</span>
+                        <span class="value">Собственные средства</span>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="card-additional">
+                        <span class="name">Форма инвестирования</span>
+                        <span class="value">Собственные средства</span>
+                      </article>
+                    </li>
+                  </ul>
+    
+                </div>
+              </div>
+
+              <div class="account-main__box step step-6">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Шаг 6. Отправка на модерацию</h3>
+                  <p>Заполните пропущенные данные и исправьте ошибки перед отправкой на модерацию.</p>
+                </div>
+
+                <article class="card-moderation">
+                  <div class="card-moderation__cover">
+                    <picture><source data-srcset="img/card-listing/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="Франшиза сервиса проверки контрагентов"></picture>
+                  </div>
+                  <div class="card-moderation__info">
+                    <h4 class="card-moderation__title">Франшиза сервиса проверки контрагентов</h4>
+                    <p class="card-moderation__meta">ООО «Молния» · Екатеринбург</p>
+                    <p class="card-moderation__status error">Не готово: исправьте 2 раздела</p>
+                  </div>
+                </article>
+
+                <!-- класс error на пункте: иконка, описание и ссылка в состоянии ошибки -->
+                <ul class="list-moderation list-reset">
+                  <li class="list-moderation__item">
+                    <span class="list-moderation__icon" aria-hidden="true">
+                      <svg class="list-moderation__icon-ok" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleCheck"></use>
+                      </svg>
+                      <svg class="list-moderation__icon-error" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleAlert"></use>
+                      </svg>
+                    </span>
+                    <div class="list-moderation__body">
+                      <p class="list-moderation__name">Автор объявления</p>
+                      <div class="list-moderation__desc">
+                        <p>ООО «Молния»</p>
+                      </div>
+                    </div>
+                    <a href="#" class="list-moderation__link">Изменить</a>
+                  </li>
+                  <li class="list-moderation__item">
+                    <span class="list-moderation__icon" aria-hidden="true">
+                      <svg class="list-moderation__icon-ok" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleCheck"></use>
+                      </svg>
+                      <svg class="list-moderation__icon-error" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleAlert"></use>
+                      </svg>
+                    </span>
+                    <div class="list-moderation__body">
+                      <p class="list-moderation__name">Тип объявления</p>
+                      <div class="list-moderation__desc">
+                        <p>Продажа франшизы</p>
+                      </div>
+                    </div>
+                    <a href="#" class="list-moderation__link">Изменить</a>
+                  </li>
+                  <li class="list-moderation__item error">
+                    <span class="list-moderation__icon" aria-hidden="true">
+                      <svg class="list-moderation__icon-ok" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleCheck"></use>
+                      </svg>
+                      <svg class="list-moderation__icon-error" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleAlert"></use>
+                      </svg>
+                    </span>
+                    <div class="list-moderation__body">
+                      <p class="list-moderation__name">Основные сведения</p>
+                      <div class="list-moderation__desc">
+                        <p>Не заполнено: город. Укажите город.</p>
+                        <p>Категория: Финансы и банки</p>
+                      </div>
+                    </div>
+                    <a href="#" class="list-moderation__link">Заполнить</a>
+                  </li>
+                  <li class="list-moderation__item">
+                    <span class="list-moderation__icon" aria-hidden="true">
+                      <svg class="list-moderation__icon-ok" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleCheck"></use>
+                      </svg>
+                      <svg class="list-moderation__icon-error" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleAlert"></use>
+                      </svg>
+                    </span>
+                    <div class="list-moderation__body">
+                      <p class="list-moderation__name">Условия франшизы</p>
+                      <div class="list-moderation__desc">
+                        <p>Взнос 5 855 000 ₽, роялти 25% от ежемесячной выручки</p>
+                      </div>
+                    </div>
+                    <a href="#" class="list-moderation__link">Изменить</a>
+                  </li>
+                  <li class="list-moderation__item">
+                    <span class="list-moderation__icon" aria-hidden="true">
+                      <svg class="list-moderation__icon-ok" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleCheck"></use>
+                      </svg>
+                      <svg class="list-moderation__icon-error" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleAlert"></use>
+                      </svg>
+                    </span>
+                    <div class="list-moderation__body">
+                      <p class="list-moderation__name">Финансовые сведения</p>
+                      <div class="list-moderation__desc">
+                        <p>Инвестиции 7 500 000 ₽, чистая прибыль 300 000 ₽/мес., окупаемость 25 мес.</p>
+                      </div>
+                    </div>
+                    <a href="#" class="list-moderation__link">Изменить</a>
+                  </li>
+                  <li class="list-moderation__item">
+                    <span class="list-moderation__icon" aria-hidden="true">
+                      <svg class="list-moderation__icon-ok" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleCheck"></use>
+                      </svg>
+                      <svg class="list-moderation__icon-error" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleAlert"></use>
+                      </svg>
+                    </span>
+                    <div class="list-moderation__body">
+                      <p class="list-moderation__name">Материалы объявления</p>
+                      <div class="list-moderation__desc">
+                        <p>3 изображения из 10, обложка выбрана, без видео</p>
+                      </div>
+                    </div>
+                    <a href="#" class="list-moderation__link">Изменить</a>
+                  </li>
+                  <li class="list-moderation__item error">
+                    <span class="list-moderation__icon" aria-hidden="true">
+                      <svg class="list-moderation__icon-ok" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleCheck"></use>
+                      </svg>
+                      <svg class="list-moderation__icon-error" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <use href="img/sprite.svg#circleAlert"></use>
+                      </svg>
+                    </span>
+                    <div class="list-moderation__body">
+                      <p class="list-moderation__name">Контакты</p>
+                      <div class="list-moderation__desc">
+                        <p>Ошибка в телефоне: +7 900 850-50. Введите 11 цифр.</p>
+                        <p>Контакт: Константин. Необходимо указать ваше полное ФИО</p>
+                      </div>
+                    </div>
+                    <a href="#" class="list-moderation__link">Исправить</a>
+                  </li>
+                </ul>
+
+                <div class="box-warning">
+                  <p>Нажимая «Отправить на модерацию», вы подтверждаете достоверность сведений и согласие с правилами размещения объявлений.</p>
+                </div>
+              </div>
+
+              <div class="account-main__box step step-6">
+                <div class="account-main__line-title">
+                  <h3 class="account-main__title">Что произойдёт после отправки</h3>
+                </div>
+                <div class="account-main__info">
+                  <p><span>На модерации</span>Этот статус появится после отправки. Сейчас объявление остаётся черновиком.</p>
+                </div>
+                <div class="account-main__info">
+                  <p>Модератор проверит объявление. После одобрения оно появится на сайте; если понадобятся изменения, вы увидите комментарий в разделе «Мои объявления».</p>
+                </div>
+                <div class="account-main__box-politica">
+                  <a href="#" download="" target="_blank">Политика конфиденциальности</a>
+                </div>
+              </div>
+
+
+              <!-- если на футер добавить класс last-step, то кнопка "Далее" скроется и откроется "Отправить на модерацию" будет отображаться -->
+              <div class="footer-step"><!-- если на футер добавить класс skip, то кнопка "пропустить шаг" будет отображаться -->
+                <div class="footer-step__btn-group">
+                  <button class="btn-step-back btn-reset" type="button">
+                    <span class="text">Назад</span>
+                  </button>
+                  <button class="btn-step-next btn-reset" type="button">
+                    <span class="text">Далее</span>
+                  </button>
+                  <button class="btn-step-submit btn-reset" type="submit">
+                    <span class="text">Отправить на модерацию</span>
+                  </button>
+                </div>
+                <div class="footer-step__skip-step">
+                  <button class="btn-step-skip btn-reset" type="button">
+                    <span class="text">Пропустить шаг</span>
+                  </button>
+                </div>
+                <p>Вы можете сохранить черновик и продолжить заполнение позже.</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+  <div class="container">
+    <div class="footer__top-line">
+      <div class="footer__left">
+        <div class="box-contacts">
+          <a href="tel:+74955212231" class="link-phone">
+            + 7 (495) 521-22-31
+          </a>
+          <a href="mailto:info@lidinvest.ru" class="link-email">
+            info@lidinvest.ru
+          </a>
+          <div class="social-links">
+            <a href="#" class="link-social" aria-label="Telegram">
+              <img class="Load" img-lazy data-src="img/link-social/tg.svg" alt="tg">
+            </a>
+            <a href="#" class="link-social" aria-label="MAX">
+              <img class="Load" img-lazy data-src="img/link-social/mx.svg" alt="mx">
+            </a>
+            <a href="#" class="link-social" aria-label="ВКонтакте">
+              <img class="Load" img-lazy data-src="img/link-social/vk.svg" alt="vk">
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__right">
+        <div class="footer__menu">
+          <nav class="footer__nav bottom-nav">
+            <ul class="list-bottom-nav list-reset">
+              <li>
+                <a href="#" class="link-bottom-nav">Инвесторам</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">Бизнесу</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">О платформе</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">Как это работает?</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">Пользователю</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer__group-btn">
+          <a href="#" class="link-bottom-btn">
+            <span class="text">Войти</span>
+          </a>
+          <a href="#" class="link-bottom-btn">
+            <span class="text">Разместить объявление</span>
+          </a>
+          <a href="#" class="link-bottom-btn">
+            <span class="text">Найти объявление</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom-line">
+      <div class="footer__desc">
+        <p>2026 © ООО “Лидинвест” </p>
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Пользовательское соглашение</a>
+        <a href="#">Публичная оферта</a>
+      </div>
+      <a href="https://x2digital.ru/" class="link-x2" aria-label="Разработка сайта"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal entr-registr" id="entr-registr">
+  <div class="modal__body">
+    <button class="modal__close btn-reset entr-registr__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="entr-registr__window js-entr-registr-window">
+      <div class="entr-registr__line-title">
+        <h2 class="js-entr-registr-window-title">Войти в личный кабинет</h2>
+      </div>
+      <div class="entr-registr__line-btn js-entr-registr-window-btn-line">
+        <button class="entr-registr__btn active btn-reset js-entr-registr-window-btn" type="button" data-title="Войти в личный кабинет">
+          <span class="text">Войти</span>
+        </button>
+        <button class="entr-registr__btn btn-reset js-entr-registr-window-btn" type="button" data-title="Регистрация">
+          <span class="text">Регистрация</span>
+        </button>
+      </div>
+      <div class="entr-registr__group-form js-entr-registr-window-forms">
+        <div class="entr-registr__form js-entr-registr-window-form active">
+          <div class="form-type-4">
+            <form class="js-form">
+              <div class="form-type-4__wrapper">
+                <div class="form-type-4__group-input">
+                  <label class="input-type-1">
+                    <span class="input-type-1__label">Введите эл. адрес и пароль</span>
+                    <input type="text" class="input-type-1__input required required-email" placeholder="E-mail">
+                  </label>
+                  <label class="input-type-2 input-type-2-password js-input-password">
+                    <input type="password" class="input-type-2__input required" placeholder="Введите пароль">
+                    <button class="input-type-2-password__btn btn-reset js-input-password-btn" type="button" aria-label="Показать пароль" aria-pressed="false"></button>
+                  </label>
+                  <button class="entr-registr__btn-forgot btn-reset js-open-modal" data-modal="password-recovery" type="button" aria-label="Забыли пароль?">
+                    <span class="text">Забыли пароль?</span>
+                  </button>
+                </div>
+                <div class="form-type-4__group-btn-checkbox">
+                  <button class="btn-type-submit btn-reset" type="submit">
+                    <span class="text">Войти</span>
+                  </button>
+                  <label class="checkbox-type-1">
+                    <input type="checkbox" class="checkbox-type-1__input required required-checkbox" name="">
+                    <span class="checkbox-type-1__checkbox"></span>
+                    <span class="checkbox-type-1__text">Запомнить меня на этом устройстве</span>
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="entr-registr__form js-entr-registr-window-form">
+          <div class="form-type-4">
+            <form class="js-form">
+              <div class="form-type-4__wrapper">
+                <div class="form-type-4__group-input">
+                  <label class="input-type-2">
+                    <span class="input-type-2__label">Введите эл. адрес</span>
+                    <input type="text" class="input-type-2__input required required-email" placeholder="E-mail">
+                  </label>
+                  <label class="input-type-2 input-type-2-password js-input-password">
+                    <span class="input-type-2__label">Придумайте пароль <i>(более 6 символов)</i></span>
+                    <input type="password" class="input-type-2__input required" placeholder="Введите пароль">
+                    <button class="input-type-2-password__btn btn-reset js-input-password-btn" type="button" aria-label="Показать пароль" aria-pressed="false"></button>
+                  </label>
+                  <label class="input-type-2 input-type-2-password js-input-password">
+                    <span class="input-type-2__label">Подтвердите пароль</span>
+                    <input type="password" class="input-type-2__input required" placeholder="Введите пароль">
+                    <button class="input-type-2-password__btn btn-reset js-input-password-btn" type="button" aria-label="Показать пароль" aria-pressed="false"></button>
+                  </label>
+                  <label class="radio-type-1">
+                    <input type="radio" class="radio-type-1__input" name="role" value="1" checked>
+                    <span class="radio-type-1__radio"></span>
+                    <span class="radio-type-1__text">Я представитель бизнеса</span>
+                  </label>
+                  <label class="radio-type-1">
+                    <input type="radio" class="radio-type-1__input" name="role" value="2">
+                    <span class="radio-type-1__radio"></span>
+                    <span class="radio-type-1__text">Я инвестор</span>
+                  </label>
+                </div>
+                <div class="form-type-4__group-btn-checkbox">
+                  <button class="btn-type-submit btn-reset" type="submit">
+                    <span class="text">Войти</span>
+                  </button>
+                  <label class="checkbox-type-1">
+                    <input type="checkbox" class="checkbox-type-1__input required required-checkbox" name="">
+                    <span class="checkbox-type-1__checkbox"></span>
+                    <span class="checkbox-type-1__text">Нажимая «Войти» вы даёте согласие с <a href="#">политикой обработки персональных данных</a></span>
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal password-recovery" id="password-recovery">
+  <div class="modal__body">
+    <button class="modal__close btn-reset entr-registr__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="password-recovery__window">
+      <div class="password-recovery__line-title">
+        <h2>Восстановление пароля</h2>
+      </div>
+      <div class="password-recovery__desc">
+        <p>Инструкция по восстановлению вашей учетной записи направлена на адрес <span>example@exemple.ru</span></p>
+      </div>
+      <div class="form-type-4">
+        
+          <div class="form-type-4__wrapper">
+            <div class="form-type-4__group-input">
+              <!-- на инпуте класс error для отображения ошибки -->
+              <label class="input-type-1">
+                <input type="text" class="input-type-1__input error" placeholder="E-mail">
+                <span class="error-message">Указанной учётной записи не существует, проверьте правильность ввода данных</span>
+              </label>
+            </div>
+            <div class="form-type-4__group-btn-checkbox">
+              <button class="btn-type-submit btn-reset" type="submit">
+                <span class="text">Восстановить пароль</span>
+              </button>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal password-recovery" id="password-recovery-info">
+  <div class="modal__body">
+    <button class="modal__close btn-reset entr-registr__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="password-recovery__window">
+      <div class="password-recovery__line-title">
+        <h2>Восстановление пароля</h2>
+      </div>
+      <div class="password-recovery__desc">
+        <p>Инструкция по восстановлению вашей учетной записи направлена на адрес <span>example@exemple.ru</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal modal-video" id="modal-video" role="dialog" aria-modal="true" aria-label="Видео">
+  <div class="modal__body">
+    <button class="modal__close btn-reset modal-video__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="modal-video__window">
+      <div class="modal-video__player js-modal-video-player"></div>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

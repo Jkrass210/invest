@@ -1,0 +1,79 @@
+.board {
+  padding-top: 196px;
+  overflow: hidden;
+  @media (max-width: 1300px) {
+    padding-top: 148px;
+  }
+  @media (max-width: 991px) {
+    padding-top: 132px;
+  }
+  .section-title {
+    margin-bottom: 44px;
+    @media (max-width: 1300px) {
+      margin-bottom: 32px;
+    }
+    @media (max-width: 991px) {
+      margin-bottom: 28px;
+    }
+  }
+  &__line-nav {
+    min-width: 0;
+    max-width: 100%;
+    margin-bottom: 16px;
+    --custom-scroll-horizontal-track-height: 4px;
+    --custom-scroll-horizontal-track-bottom: 0;
+    --custom-scroll-horizontal-thumb-color: var(--main-salvia_50, #657E54);
+
+    @media (max-width: 1300px) {
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 991px) {
+      margin-bottom: 12px;
+    }
+
+    .custom-scroll-horizontal__track {
+      opacity: 0;
+    }
+    &.custom-scroll-horizontal {
+      @media (max-width: 991px) {
+        margin: 0 -16px 12px;
+        width: calc(100% + 32px);
+        max-width: calc(100% + 32px);
+      }
+    }
+    .custom-scroll-horizontal__viewport {
+      @media (max-width: 991px) {
+        padding: 0 16px;
+      }
+    }
+  }
+
+  &__line-nav-list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    min-width: 100%;
+
+    .btn-swiper-choice {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+  &__box-swiper {
+    display: none;
+    padding: 0 24px;
+    @media (max-width: 1300px) {
+      padding: 0;
+    }
+    @media (max-width: 991px) {
+      padding: 0 39px;
+    }
+    &.is-active {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+}

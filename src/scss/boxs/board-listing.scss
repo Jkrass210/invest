@@ -1,0 +1,105 @@
+.board-listing {
+  &__content {
+    display: flex;
+    gap: 24px;
+    @media (max-width: 1550px) {
+      flex-direction: column;
+      position: relative;
+    }
+    @media (max-width: 991px) {
+      gap: 16px;
+    }
+  }
+  &__left {
+    width: 298px;
+    @media (max-width: 1550px) {
+      position: absolute;
+      z-index: 3;
+      width: auto;
+    }
+    @media (max-width: 991px) {
+      z-index: auto;
+      position: static;
+    }
+    &.is-filter-open {
+      z-index: 40;
+    }
+  }
+  &__right {
+    width: calc(100% - (298px + 24px));
+    @media (max-width: 1550px) {
+      width: 100%;
+    }
+  }
+
+  &__line-choice {
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    @media (max-width: 1500px) {
+      margin-bottom: 24px;
+      padding-left: 192px;
+    }
+    @media (max-width: 991px) {
+      padding-left: 0;
+      margin-bottom: 16px;
+      gap: 16px;
+      flex-direction: column-reverse;
+    }
+  }
+  &__choice-group {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    @media (max-width: 991px) {
+      width: 100%;
+    }
+  }
+  &__tabs {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    padding: 4px;
+    border-radius: 1000px;
+    background-color: var(--main-white, #FFF);
+    @media (max-width: 991px) {
+      width: 100%;
+    }
+  }
+  &__tabs-btn {
+    display: flex;
+    height: 36px;
+    padding: 8px 16px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1000px;
+    color: var(--main-black_40, #171A16);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 120%;
+    background-color: transparent;
+    @media (max-width: 991px) {
+      flex: 1;
+    }
+    @media (min-width: 992px) {
+      &:hover, &:focus-visible {
+        color: var(--main-white, #FFF);
+        background-color: var(--main-salvia_50, #657E54);
+      }
+    }
+    &.active {
+      color: var(--main-white, #FFF);
+      background-color: var(--main-salvia_50, #657E54);
+    }
+  }
+}

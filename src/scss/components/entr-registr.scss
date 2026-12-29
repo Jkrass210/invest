@@ -1,0 +1,91 @@
+.entr-registr {
+  &__close {
+    @media (max-width: 991px) {
+      top: auto;
+      bottom: 0;
+      left: calc(50% - 26px);
+    }
+  }
+  &__window {
+    margin-right: 48px;
+    width: 416px;
+    max-width: 100%;
+    background-color: var(--main-white, #FFF);
+    padding: 32px;
+    border-radius: 16px;
+    @media (max-width: 991px) {
+      margin-right: 0;
+      margin-bottom: 64px;
+      width: 358px;
+      padding: 24px;
+    }
+  }
+  &__line-title {
+    margin-bottom: 20px;
+    
+    h2 {
+      color: var(--main-black_40, #171A16);
+      text-align: center;
+      font-size: 28px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @media (max-width: 991px) {
+        font-size: 24px;
+      }
+    }
+  }
+  &__line-btn {
+    margin-bottom: 20px;
+    padding: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border-radius: 1000px;
+    background-color: var(--gray-10, #F4F5F1);
+  }
+  &__btn {
+    height: 40px;
+    padding: 10px;
+    color: var(--main-black_40, #171A16);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 120%;
+    border-radius: 1000px;
+    background-color: transparent;
+    @media (max-width: 991px) {
+      font-size: 15px;
+    }
+    &.active {
+      color: var(--main-white, #FFF);
+      background-color: var(--main-salvia_50, #657E54);
+    }
+    @media (min-width: 992px) {
+      &:hover, &:focus-visible {
+        color: var(--main-white, #FFF);
+        background-color: var(--main-salvia_50, #657E54);
+      }
+    }
+  }
+  &__form {
+    display: none;
+    &.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+  &__btn-forgot {
+    color: var(--main-salvia_50, #657E54);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 115%;
+    width: fit-content;
+    @media (min-width: 992px) {
+      &:hover, &:focus-visible {
+        color: var(--main-salvia_70, #475E3F);
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+.account {
+  &__content {
+    display: flex;
+    gap: 24px;
+    @media (max-width: 1300px) {
+      flex-direction: column;
+    }
+  }
+  &__aside {
+    width: 298px;
+    flex-shrink: 0;
+    @media (max-width: 1300px) {
+      min-width: 0;
+      width: calc(100% + 56px);
+      max-width: calc(100% + 56px);
+      margin: 0 -28px;
+    }
+    @media (max-width: 991px) {
+      width: calc(100% + 32px);
+      max-width: calc(100% + 32px);
+      margin: 0 -16px;
+    }
+  }
+  &__body {
+    width: calc(100% - (298px + 24px));
+    @media (max-width: 1300px) {
+      width: 100%;
+    }
+  }
+}

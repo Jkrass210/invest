@@ -1,0 +1,69 @@
+.custom-scroll-horizontal {
+  --custom-scroll-horizontal-width: 100%;
+  --custom-scroll-horizontal-track-height: 6px;
+  --custom-scroll-horizontal-track-left: 0px;
+  --custom-scroll-horizontal-track-right: 0px;
+  --custom-scroll-horizontal-track-bottom: 0px;
+  --custom-scroll-horizontal-track-color: transparent;
+  --custom-scroll-horizontal-thumb-color: rgba(0, 0, 0, 0.35);
+  --custom-scroll-horizontal-thumb-radius: 999px;
+
+  position: relative;
+  width: var(--custom-scroll-horizontal-width);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.custom-scroll-horizontal__viewport {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.custom-scroll-horizontal__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scroll-horizontal__viewport:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.custom-scroll-horizontal__track {
+  position: absolute;
+  left: var(--custom-scroll-horizontal-track-left);
+  right: var(--custom-scroll-horizontal-track-right);
+  bottom: var(--custom-scroll-horizontal-track-bottom);
+  z-index: 1;
+  height: var(--custom-scroll-horizontal-track-height);
+  background-color: var(--custom-scroll-horizontal-track-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.custom-scroll-horizontal__track.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.custom-scroll-horizontal__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--custom-scroll-horizontal-thumb-radius);
+  background-color: var(--custom-scroll-horizontal-thumb-color);
+  touch-action: none;
+  cursor: grab;
+}
+
+.custom-scroll-horizontal.is-dragging .custom-scroll-horizontal__thumb,
+.custom-scroll-horizontal__thumb:active {
+  cursor: grabbing;
+}

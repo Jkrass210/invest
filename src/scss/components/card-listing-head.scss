@@ -1,0 +1,141 @@
+.card-listing-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 24px 24px 0 0;
+  background-color: var(--main-white, #fff);
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 24px;
+    bottom: 0;
+    left: 24px;
+    height: 1px;
+    background-color: var(--gray-20, #e6e9e2);
+  }
+
+  @media (max-width: 991px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 1000px;
+  }
+
+  &__indicator {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  &__status-text {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  &__note {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--gray-70, #6e786c);
+    font-size: 15px;
+    font-weight: 200;
+    line-height: normal;
+
+    @media (max-width: 991px) {
+      width: 100%;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__edit,
+  &__delete {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+
+    @media (min-width: 992px) {
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+      }
+    }
+  }
+
+  &__edit {
+    color: var(--main-salvia-50, #657e54);
+  }
+
+  &__delete {
+    color: var(--main-error, #b3443b);
+  }
+
+  &--published &__status {
+    background-color: var(--gray-20, #e6e9e2);
+    color: var(--main-salvia-50, #657e54);
+  }
+
+  &--moderation &__status {
+    background-color: #e5eff0;
+    color: #005a65;
+  }
+
+  &--rejected {
+    .card-listing-head__status {
+      background-color: rgba(179, 68, 59, 0.16);
+      color: var(--main-error, #b3443b);
+    }
+
+    .card-listing-head__note {
+      color: var(--main-error, #b3443b);
+    }
+  }
+
+  &--removed &__status {
+    background-color: var(--gray-20, #e6e9e2);
+    color: var(--main-black-10, #596055);
+  }
+
+  &--archive &__status {
+    background-color: var(--gray-10, #f4f5f1);
+    color: var(--gray-80, #535b50);
+  }
+
+  &--draft &__status {
+    background-color: #ffeadb;
+    color: #f97316;
+  }
+}
+
+.card-listing-head + .card-listing {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+
+  .card-listing__box-save {
+    display: none;
+  }
+}

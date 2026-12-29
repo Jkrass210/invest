@@ -1,0 +1,193 @@
+html {
+  box-sizing: border-box;
+  height: 100%;
+  height: 100dvh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/** {
+  outline: 2px solid red;
+}*/
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.4s ease-in-out, background-color 0.4s ease-in-out, border-color 0.4s ease-in-out;
+}
+
+button {
+  transition: color 0.4s ease-in-out, background-color 0.4s ease-in-out, border-color 0.4s ease-in-out;
+}
+
+a:focus,a:focus-visible,button:focus,button:focus-visible,input:focus,input:focus-visible,textarea:focus,textarea:focus-visible {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  padding: 0;
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  transition: opacity 0.4s ease-in-out;
+}
+
+img.Load {
+  opacity: 0;
+  background-color: var(--gray-50, #a5aea1);
+}
+
+img.Load--error {
+  opacity: 0;
+  background-color: var(--gray-50, #a5aea1);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  min-width: 360px;
+  font-family: var(--font-family);
+  background-color: var(--gray-10, #F4F5F1);
+}
+
+body > * {
+  line-height: normal;
+}
+
+picture {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.main {
+  flex: 1;
+  min-height: 0;
+  padding-top: var(--header-height);
+}
+
+.overlay {
+  position: fixed;
+  z-index: 3;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  background-color: #333c;
+  transition: visibility 0.4s ease-in-out, bottom 0.4s ease-in-out, opacity 0.4s ease-in-out, z-index 0.4s ease-in-out;
+}
+
+.overlay--active {
+  visibility: visible;
+  bottom: 0px;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.btn-reset {
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  border: none;
+}
+
+.container {
+  max-width: 1640px;
+  padding: 0 28px;
+  margin: 0 auto;
+  @media (max-width: 991px) {
+    padding: 0 16px;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Семейства шрифтов заданы в html/components/head.html вместе с @font-face. */
+
+:root {
+	--header-height: 0px;
+	--main-salvia-10: #cad3be;
+	--main-salvia-20: #b3c2a3;
+	--main-salvia-30: #9aae89;
+	--main-salvia-40: #7f976d;
+	--main-salvia-50: #657e54;
+	--main-cham-10: #f7e7ce;
+	--main-cham-20: #f3dfc1;
+	--main-cham-30: #e8cfa6;
+	--main-cham-40: #ddbf8f;
+	--main-cham-50: #cfaf7a;
+	--main-white: #fff;
+	--main-black-10: #596055;
+	--main-black-20: #41483e;
+	--main-black-30: #2b3028;
+	--main-black-40: #171a16;
+	--gray-10: #f4f5f1;
+	--gray-20: #e6e9e2;
+	--gray-30: #d5dad1;
+	--gray-40: #bec5ba;
+	--gray-50: #a5aea1;
+	--gray-60: #899486;
+	--gray-70: #6e786c;
+	--gray-80: #535b50;
+	--gray-90: #363c33;
+	--gray-100: #171a16;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+
+.swiper-slide {
+  box-sizing: border-box;
+  height: auto;
+
+  article {
+    height: 100%;
+  }
+}
+
+.mobile-hide {
+  display: none;
+  @media (max-width: 991px) {
+    display: block;
+  }
+}
+
+.pb-196 {
+  padding-bottom: 196px;
+  @media (max-width: 1300px) {
+    padding-bottom: 156px;
+  }
+  @media (max-width: 991px) {
+    padding-bottom: 132px;
+  }
+}
+
+.hide-mobile {
+  display: none !important;
+}

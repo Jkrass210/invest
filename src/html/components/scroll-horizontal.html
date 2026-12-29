@@ -1,0 +1,32 @@
+<!--
+  Кастомный горизонтальный скролл.
+
+  1. Вставить этот блок в разметку.
+  2. Подключить стили scroll-horizontal.scss и JS-модуль scroll-horizontal.js.
+  3. Запустить initCustomScrollHorizontal() из main.js (уже подключено).
+  4. Контент внутри .custom-scroll-horizontal__viewport должен быть шире
+     видимой области. Иначе overflow не появится, и ползунок останется скрытым.
+     Подойдёт min-width больше контейнера, width: max-content, ряд без переноса
+     (flex-wrap: nowrap) или любой другой контент, который не умещается по ширине.
+     Обычный блочный текст, который переносится, скролл не создаст.
+  5. Стилизовать корень под проект через CSS-переменные:
+
+  .custom-scroll-horizontal {
+    --custom-scroll-horizontal-width: 100%;
+    --custom-scroll-horizontal-track-height: 6px;
+    --custom-scroll-horizontal-track-left: 10px;
+    --custom-scroll-horizontal-track-right: 10px;
+    --custom-scroll-horizontal-track-bottom: 10px;
+    --custom-scroll-horizontal-track-color: transparent;
+    --custom-scroll-horizontal-thumb-color: #15b747;
+    --custom-scroll-horizontal-thumb-radius: 999px;
+  }
+-->
+<div class="custom-scroll-horizontal js-custom-scroll-horizontal">
+  <div class="custom-scroll-horizontal__viewport" tabindex="0">
+    <!-- контент шире контейнера -->
+  </div>
+  <div class="custom-scroll-horizontal__track" aria-hidden="true">
+    <div class="custom-scroll-horizontal__thumb"></div>
+  </div>
+</div>

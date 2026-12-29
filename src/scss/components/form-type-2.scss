@@ -1,0 +1,27 @@
+.form-type-2 {
+  height: 100%;
+  form {
+    height: 100%;
+  }
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 24px;
+    justify-content: space-between;
+  }
+  &__input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  &__group-btn {
+    .btn-type-submit {
+      width: 273px;
+      max-width: 100%;
+      @media (max-width: 991px) {
+        width: 100%;
+      }
+    }
+  }
+}

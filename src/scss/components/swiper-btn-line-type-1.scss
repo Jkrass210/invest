@@ -1,0 +1,39 @@
+.swiper-btn-line-type-1 {
+  padding-top: 28px;
+  margin: 0 -24px;
+  display: flex;
+  gap: 24px;
+  @media (max-width: 1300px) {
+    padding-top: 24px;
+    margin: 0 0;
+  }
+  @media (max-width: 991px) {
+    gap: 8px;
+    padding-top: 20px;
+    margin: 0 -39px;
+  }
+  .between {
+    position: relative;
+    flex: 1 1 auto;
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(50%);
+      content: '';
+      width: 100%;
+      height: 1.2px;
+      background-color: var(--gray-50, #A5AEA1);
+      @media (max-width: 991px) {
+        display: none;
+      }
+    }
+  }
+  &__group {
+    display: flex;
+    gap: 8px;
+    &:has(.swiper-button-lock) {
+      display: none;
+    }
+  }
+}

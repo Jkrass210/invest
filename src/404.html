@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"404"})
+
+<body>
+  @@include('html/boxs/header.html')
+  <main class="main">
+    <div></div>
+    
+    <section class="section error-page">
+      <div class="container">
+        <div class="error-page__content">
+          <div class="error-page__top">
+            <div class="error-page__img">
+              <img class="Load" img-lazy data-src="img/error-page/404.png" alt="404">
+            </div>
+          </div>
+          <div class="error-page__bottom">
+            <p>Запрашиваема страница не найдена или удалена.</p>
+            <a href="/">Перейти на главную</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  @@include('html/boxs/footer.html')
+</body>
+
+</html>

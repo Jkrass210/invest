@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404</title>
+  <link rel="preload" href="fonts/Geologica-Light.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="fonts/Geologica-ExtraLight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Unbounded-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cygre-book.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /*
+      @font-face в шапке, сразу после preload: браузер начинает качать woff2
+      до style.css и не скачивает файл второй раз (url и crossorigin совпадают).
+      Запасной Arial подогнан по метрикам кириллицы, поэтому подмена почти не двигает текст.
+    */
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-Light.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-ExtraLight.woff2") format("woff2");
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Unbounded";
+      src: url("fonts/Unbounded-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Cygre Book";
+      src: url("fonts/cygre-book.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 300;
+      font-style: normal;
+      size-adjust: 106.91%;
+      ascent-override: 91.2%;
+      descent-override: 25.72%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 200;
+      font-style: normal;
+      size-adjust: 104.92%;
+      ascent-override: 92.93%;
+      descent-override: 26.21%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Unbounded Fallback";
+      src: local("Arial");
+      font-weight: 500;
+      font-style: normal;
+      size-adjust: 142.88%;
+      ascent-override: 56.34%;
+      descent-override: 13.65%;
+      line-gap-override: 13.3%;
+    }
+
+    @font-face {
+      font-family: "Cygre Fallback";
+      src: local("Arial");
+      font-weight: 400;
+      font-style: normal;
+      size-adjust: 103.9%;
+      ascent-override: 77%;
+      descent-override: 19.25%;
+      line-gap-override: 8.66%;
+    }
+
+    :root {
+      --font-family: "Geologica", "Geologica Fallback", sans-serif;
+      --second-family: "Unbounded", "Unbounded Fallback", sans-serif;
+      --third-family: "Cygre Book", "Cygre Fallback", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+    }
+  </style>
+  <link href="css/normalize.min.css?_v=20261202130116" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20261202130116" rel="stylesheet">
+  <link href="css/style.css?_v=20261202130116" rel="stylesheet">
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20261202130116"></script>
+  
+  <script src="js/jquery-3.7.1.min.js?_v=20261202130116" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20261202130116" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20261202130116" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20261202130116" defer></script>
+  <script src="js/fslightbox.js?_v=20261202130116" defer></script>
+  <script type="module" src="js/imgLazy.js?_v=20261202130116" defer></script>
+  <script type="module" src="js/main.js?_v=20261202130116"></script>
+  <!--<picture><source data-srcset="img/..." srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  img-lazy data-src="img/..." alt="..." ></picture>разметка для того чтобы картинка загружалась с оптимизацией только когда попадает в облость видимости при загрузке на img добавляется класс .Load при успехе удаляется при ошибке загрузки добаляется класс .load--error-->
+</head>
+
+
+<body>
+  <header class="header" id="header">
+  <div class="container">
+    <div class="header__line">
+      <div class="header__group-left">
+        <div class="header__logo">
+          <div class="logo">
+            <a href="#" class="logo__link">
+              <img class="Load" img-lazy data-src="img/logo/desktop_logo.svg" alt="logo">
+            </a>
+          </div>
+        </div>
+
+        <div class="header__group-btn">
+          <a href="#" class="link-main">
+            <span class="text">Инвесторам</span>
+          </a>
+          <a href="#" class="link-main">
+            <span class="text">Бизнесу</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="header__menu js-burger-menu">
+        <button class="header__menu-close js-burger-menu-close btn-reset">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <use href="img/sprite.svg#closeMenu"></use>
+          </svg>
+        </button>
+        <div class="header__menu-scroll custom-scroll js-custom-scroll">
+          <div class="custom-scroll__viewport" tabindex="0">
+            <nav class="header__nav top-nav">
+              <ul class="list-top-nav list-reset">
+                <li>
+                  <a href="#" class="link-top-nav">О платформе</a>
+                </li>
+                <li>
+                  <a href="#" class="link-top-nav">Как это работает?</a>
+                </li>
+                <li>
+                  <a href="#" class="link-top-nav">Пользователю</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="mobile-hide mobile-group-links">
+              <a href="#" class="link-login js-open-modal" data-modal="entr-registr">
+                <span class="text">Войти</span>
+              </a>
+              <a href="#" class="link-addan">
+                <span class="text">Добавить объявление</span>
+              </a>
+            </div>
+
+            <div class="header__menu-footer">
+              <div class="box-contacts">
+                <a href="tel:+74955212231" class="link-phone">
+                  + 7 (495) 521-22-31
+                </a>
+                <a href="mailto:info@lidinvest.ru" class="link-email">
+                  info@lidinvest.ru
+                </a>
+                <div class="social-links">
+                  <a href="#" class="link-social">
+                    <img class="Load" img-lazy data-src="img/link-social/tg.svg" alt="tg">
+                  </a>
+                  <a href="#" class="link-social">
+                    <img class="Load" img-lazy data-src="img/link-social/mx.svg" alt="mx">
+                  </a>
+                  <a href="#" class="link-social">
+                    <img class="Load" img-lazy data-src="img/link-social/vk.svg" alt="vk">
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="custom-scroll__track" aria-hidden="true">
+            <div class="custom-scroll__thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header__group-right">
+        <button class="burger btn-reset js-burger-btn">
+          <span class="svg">
+            <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+              <use href="img/sprite.svg#burger"></use>
+            </svg>
+          </span>
+          <span class="text">Меню</span>
+        </button>
+
+        <a href="#" class="link-login js-open-modal" data-modal="entr-registr">
+          <span class="svg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <use href="img/sprite.svg#login"></use>
+            </svg>
+          </span>
+          <span class="text">Войти</span>
+        </a>
+
+        <a href="#" class="link-addan">
+          <span class="svg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <use href="img/sprite.svg#addan"></use>
+            </svg>
+          </span>
+          <span class="text">Добавить объявление</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+  <main class="main">
+    <div></div>
+    
+    <section class="section error-page">
+      <div class="container">
+        <div class="error-page__content">
+          <div class="error-page__top">
+            <div class="error-page__img">
+              <picture><source data-srcset="img/error-page/404.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/error-page/404.png" alt="404"></picture>
+            </div>
+          </div>
+          <div class="error-page__bottom">
+            <p>Запрашиваема страница не найдена или удалена.</p>
+            <a href="/">Перейти на главную</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+  <div class="container">
+    <div class="footer__top-line">
+      <div class="footer__left">
+        <div class="box-contacts">
+          <a href="tel:+74955212231" class="link-phone">
+            + 7 (495) 521-22-31
+          </a>
+          <a href="mailto:info@lidinvest.ru" class="link-email">
+            info@lidinvest.ru
+          </a>
+          <div class="social-links">
+            <a href="#" class="link-social" aria-label="Telegram">
+              <img class="Load" img-lazy data-src="img/link-social/tg.svg" alt="tg">
+            </a>
+            <a href="#" class="link-social" aria-label="MAX">
+              <img class="Load" img-lazy data-src="img/link-social/mx.svg" alt="mx">
+            </a>
+            <a href="#" class="link-social" aria-label="ВКонтакте">
+              <img class="Load" img-lazy data-src="img/link-social/vk.svg" alt="vk">
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__right">
+        <div class="footer__menu">
+          <nav class="footer__nav bottom-nav">
+            <ul class="list-bottom-nav list-reset">
+              <li>
+                <a href="#" class="link-bottom-nav">Инвесторам</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">Бизнесу</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">О платформе</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">Как это работает?</a>
+              </li>
+              <li>
+                <a href="#" class="link-bottom-nav">Пользователю</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer__group-btn">
+          <a href="#" class="link-bottom-btn">
+            <span class="text">Войти</span>
+          </a>
+          <a href="#" class="link-bottom-btn">
+            <span class="text">Разместить объявление</span>
+          </a>
+          <a href="#" class="link-bottom-btn">
+            <span class="text">Найти объявление</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom-line">
+      <div class="footer__desc">
+        <p>2026 © ООО “Лидинвест” </p>
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Пользовательское соглашение</a>
+        <a href="#">Публичная оферта</a>
+      </div>
+      <a href="https://x2digital.ru/" class="link-x2" aria-label="Разработка сайта"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal entr-registr" id="entr-registr">
+  <div class="modal__body">
+    <button class="modal__close btn-reset entr-registr__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="entr-registr__window js-entr-registr-window">
+      <div class="entr-registr__line-title">
+        <h2 class="js-entr-registr-window-title">Войти в личный кабинет</h2>
+      </div>
+      <div class="entr-registr__line-btn js-entr-registr-window-btn-line">
+        <button class="entr-registr__btn active btn-reset js-entr-registr-window-btn" type="button" data-title="Войти в личный кабинет">
+          <span class="text">Войти</span>
+        </button>
+        <button class="entr-registr__btn btn-reset js-entr-registr-window-btn" type="button" data-title="Регистрация">
+          <span class="text">Регистрация</span>
+        </button>
+      </div>
+      <div class="entr-registr__group-form js-entr-registr-window-forms">
+        <div class="entr-registr__form js-entr-registr-window-form active">
+          <div class="form-type-4">
+            <form class="js-form">
+              <div class="form-type-4__wrapper">
+                <div class="form-type-4__group-input">
+                  <label class="input-type-1">
+                    <span class="input-type-1__label">Введите эл. адрес и пароль</span>
+                    <input type="text" class="input-type-1__input required required-email" placeholder="E-mail">
+                  </label>
+                  <label class="input-type-2 input-type-2-password js-input-password">
+                    <input type="password" class="input-type-2__input required" placeholder="Введите пароль">
+                    <button class="input-type-2-password__btn btn-reset js-input-password-btn" type="button" aria-label="Показать пароль" aria-pressed="false"></button>
+                  </label>
+                  <button class="entr-registr__btn-forgot btn-reset js-open-modal" data-modal="password-recovery" type="button" aria-label="Забыли пароль?">
+                    <span class="text">Забыли пароль?</span>
+                  </button>
+                </div>
+                <div class="form-type-4__group-btn-checkbox">
+                  <button class="btn-type-submit btn-reset" type="submit">
+                    <span class="text">Войти</span>
+                  </button>
+                  <label class="checkbox-type-1">
+                    <input type="checkbox" class="checkbox-type-1__input required required-checkbox" name="">
+                    <span class="checkbox-type-1__checkbox"></span>
+                    <span class="checkbox-type-1__text">Запомнить меня на этом устройстве</span>
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="entr-registr__form js-entr-registr-window-form">
+          <div class="form-type-4">
+            <form class="js-form">
+              <div class="form-type-4__wrapper">
+                <div class="form-type-4__group-input">
+                  <label class="input-type-2">
+                    <span class="input-type-2__label">Введите эл. адрес</span>
+                    <input type="text" class="input-type-2__input required required-email" placeholder="E-mail">
+                  </label>
+                  <label class="input-type-2 input-type-2-password js-input-password">
+                    <span class="input-type-2__label">Придумайте пароль <i>(более 6 символов)</i></span>
+                    <input type="password" class="input-type-2__input required" placeholder="Введите пароль">
+                    <button class="input-type-2-password__btn btn-reset js-input-password-btn" type="button" aria-label="Показать пароль" aria-pressed="false"></button>
+                  </label>
+                  <label class="input-type-2 input-type-2-password js-input-password">
+                    <span class="input-type-2__label">Подтвердите пароль</span>
+                    <input type="password" class="input-type-2__input required" placeholder="Введите пароль">
+                    <button class="input-type-2-password__btn btn-reset js-input-password-btn" type="button" aria-label="Показать пароль" aria-pressed="false"></button>
+                  </label>
+                  <label class="radio-type-1">
+                    <input type="radio" class="radio-type-1__input" name="role" value="1" checked>
+                    <span class="radio-type-1__radio"></span>
+                    <span class="radio-type-1__text">Я представитель бизнеса</span>
+                  </label>
+                  <label class="radio-type-1">
+                    <input type="radio" class="radio-type-1__input" name="role" value="2">
+                    <span class="radio-type-1__radio"></span>
+                    <span class="radio-type-1__text">Я инвестор</span>
+                  </label>
+                </div>
+                <div class="form-type-4__group-btn-checkbox">
+                  <button class="btn-type-submit btn-reset" type="submit">
+                    <span class="text">Войти</span>
+                  </button>
+                  <label class="checkbox-type-1">
+                    <input type="checkbox" class="checkbox-type-1__input required required-checkbox" name="">
+                    <span class="checkbox-type-1__checkbox"></span>
+                    <span class="checkbox-type-1__text">Нажимая «Войти» вы даёте согласие с <a href="#">политикой обработки персональных данных</a></span>
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal password-recovery" id="password-recovery">
+  <div class="modal__body">
+    <button class="modal__close btn-reset entr-registr__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="password-recovery__window">
+      <div class="password-recovery__line-title">
+        <h2>Восстановление пароля</h2>
+      </div>
+      <div class="password-recovery__desc">
+        <p>Инструкция по восстановлению вашей учетной записи направлена на адрес <span>example@exemple.ru</span></p>
+      </div>
+      <div class="form-type-4">
+        
+          <div class="form-type-4__wrapper">
+            <div class="form-type-4__group-input">
+              <!-- на инпуте класс error для отображения ошибки -->
+              <label class="input-type-1">
+                <input type="text" class="input-type-1__input error" placeholder="E-mail">
+                <span class="error-message">Указанной учётной записи не существует, проверьте правильность ввода данных</span>
+              </label>
+            </div>
+            <div class="form-type-4__group-btn-checkbox">
+              <button class="btn-type-submit btn-reset" type="submit">
+                <span class="text">Восстановить пароль</span>
+              </button>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal password-recovery" id="password-recovery-info">
+  <div class="modal__body">
+    <button class="modal__close btn-reset entr-registr__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="password-recovery__window">
+      <div class="password-recovery__line-title">
+        <h2>Восстановление пароля</h2>
+      </div>
+      <div class="password-recovery__desc">
+        <p>Инструкция по восстановлению вашей учетной записи направлена на адрес <span>example@exemple.ru</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal modal-video" id="modal-video" role="dialog" aria-modal="true" aria-label="Видео">
+  <div class="modal__body">
+    <button class="modal__close btn-reset modal-video__close js-close-modal" type="button" aria-label="Закрыть">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <use href="img/sprite.svg#closeMenu"></use>
+      </svg>
+    </button>
+    <div class="modal-video__window">
+      <div class="modal-video__player js-modal-video-player"></div>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

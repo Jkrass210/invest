@@ -1,0 +1,202 @@
+.account-main {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  @media (max-width: 1300px) {
+    gap: 23px;
+  }
+  @media (max-width: 991px) {
+    gap: 12px;
+  }
+  &__box {
+    background-color: var(--main-white, #FFF);
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    @media (max-width: 991px) {
+      padding: 20px;
+      gap: 16px;
+    }
+  }
+  &__title {
+    color: var(--main-black_40, #171A16);
+    font-family: var(--second-family);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 135%;
+    @media (max-width: 991px) {
+      font-size: 18px;
+    }
+  }
+  &__line-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+  &__line-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+
+    p {
+      color: var(--gray-70, #6E786C);
+      font-size: 15px;
+      font-weight: 200;
+      line-height: 1.4;
+    }
+  }
+  &__desc {
+    color: var(--gray-70, #6E786C);
+    font-size: 15px;
+    font-weight: 200;
+    line-height: normal;
+  }
+  &__box-btn {
+    min-width: 0;
+  }
+  &.my-posts {
+    .account-main__box:has(.line-choice-listing) {
+      @media (min-width: 992px) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+    .account-main__line-top {
+      @media (min-width: 992px) {
+        grid-column: 1;
+        grid-row: 1;
+      }
+    }
+    .account-main__box-btn {
+      @media (min-width: 992px) {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+      }
+    }
+    .line-choice-listing {
+      @media (min-width: 992px) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+  }
+  &.create-an {
+    .account-main__box {
+      @media (min-width: 992px) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 24px;
+        row-gap: 28px;
+      }
+      @media (max-width: 991px) {
+        padding: 20px 16px;
+        gap: 12px;
+      }
+    }
+    .account-main__title {
+      @media (min-width: 992px) {
+        grid-column: 1;
+        grid-row: 1;
+        /* align-self: center; */
+        min-width: 0;
+      }
+    }
+    .account-main__box-btn-save {
+      @media (min-width: 992px) {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+      }
+    }
+    .create-step {
+      @media (min-width: 992px) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+      @media (max-width: 991px) {
+        margin-top: 12px;
+      }
+    }
+    .account-main__box.step {
+      display: flex;
+      flex-direction: column;
+
+      @media (min-width: 992px) {
+        gap: 24px;
+      }
+
+      @media (max-width: 991px) {
+        gap: 20px;
+      }
+
+      .account-main__desc {
+        line-height: 1.4;
+      }
+    }
+  }
+  &__group-btn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    @media (max-width: 1300px) {
+      gap: 20px;
+    }
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  &__box-return {
+    display: flex;
+    width: auto;
+    align-items: center;
+    justify-content: end;
+    @media (max-width: 991px) {
+      justify-content: center;
+    }
+  }
+
+  &__info {
+    color: var(--main-black_40, #171A16);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 200;
+    line-height: 140%;
+
+    span {
+      display: inline-block;
+      padding: 10px 16px;
+      margin-right: 16px;
+      background-color: #E5EFF0;
+      border-radius: 1000px;
+    }
+  }
+
+  &__box-politica {
+    display: flex;
+    align-items: center;
+    a {
+      color: var(--main-salvia_50, #657E54);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 200;
+      line-height: 120%;
+      letter-spacing: 0.32px;
+      @media (min-width: 992px) {
+        &:hover, &:focus-visible {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+.custom-scroll {
+  --custom-scroll-height: 100%;
+  --custom-scroll-track-width: 6px;
+  --custom-scroll-track-top: 0px;
+  --custom-scroll-track-right: 0px;
+  --custom-scroll-track-bottom: 0px;
+  --custom-scroll-track-color: transparent;
+  --custom-scroll-thumb-color: rgba(0, 0, 0, 0.35);
+  --custom-scroll-thumb-radius: 999px;
+
+  position: relative;
+  max-height: var(--custom-scroll-height);
+}
+
+.custom-scroll__viewport {
+  max-height: inherit;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.custom-scroll__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scroll__viewport:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.custom-scroll__track {
+  position: absolute;
+  top: var(--custom-scroll-track-top);
+  right: var(--custom-scroll-track-right);
+  bottom: var(--custom-scroll-track-bottom);
+  z-index: 1;
+  width: var(--custom-scroll-track-width);
+  background-color: var(--custom-scroll-track-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.custom-scroll__track.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.custom-scroll__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: var(--custom-scroll-thumb-radius);
+  background-color: var(--custom-scroll-thumb-color);
+  touch-action: none;
+  cursor: grab;
+}
+
+.custom-scroll.is-dragging .custom-scroll__thumb,
+.custom-scroll__thumb:active {
+  cursor: grabbing;
+}

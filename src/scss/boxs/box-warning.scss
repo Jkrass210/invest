@@ -1,0 +1,18 @@
+.box-warning {
+  padding: 20px 20px 20px 52px;
+  width: 100%;
+  border-radius: 16px;
+  color: var(--main-black_40, #171A16);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 200;
+  line-height: 140%;
+  background-color: var(--gray-10, #F4F5F1);
+  background-image: url("../img/box-warning/war.svg");
+  background-repeat: no-repeat;
+  background-position: left 20px top 20px;
+  @media (max-width: 991px) {
+    padding: 16px 16px 16px 48px;
+    background-position: left 16px top 16px;
+  }
+}

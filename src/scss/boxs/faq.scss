@@ -1,0 +1,297 @@
+.faq {
+  padding-bottom: 196px;
+
+  @media (max-width: 1300px) {
+    padding-bottom: 156px;
+  }
+
+  @media (max-width: 991px) {
+    padding-bottom: 132px;
+  }
+
+  &__content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 632fr) minmax(0, 796fr);
+    column-gap: 52px;
+    min-width: 0;
+    padding: 52px;
+    overflow: hidden;
+    border-radius: 24px;
+    background-color: var(--main-white);
+
+    @media (max-width: 1300px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 32px;
+      padding: 32px;
+    }
+
+    @media (max-width: 991px) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+      padding: 24px;
+    }
+  }
+
+  &__left,
+  &__right {
+    position: relative;
+    z-index: 1;
+    align-self: start;
+    min-width: 0;
+  }
+
+  &__right {
+    z-index: 2;
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: calc(100% + 32px);
+      left: -52px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      transform: rotate(180deg);
+
+      /* Используем маску чтобы оставить закрашенной только нижнюю левую четверть */
+      background: var(--gray-10, #F4F5F1);
+      border-bottom-left-radius: 20px;
+
+      /* 
+      Исправляем маску: маска не работала, потому что:
+      - Для mask-image и -webkit-mask-image второй цвет (вне центра) должен быть transparent, а не black.
+      - У -webkit-mask-image не требуется два радиуса, достаточно одного.
+      */
+      -webkit-mask-image: 
+        radial-gradient(circle at bottom left, transparent 20px, black 20px);
+      mask-image: 
+        radial-gradient(circle at bottom left, transparent 20px, black 20px);
+      /* Теперь маска правильно оставляет только нижнюю левую четверть видимой */
+      @media (max-width: 1300px) {
+        left: -32px;
+        top: calc(100% + 12px);
+      }
+      @media (max-width: 991px) {
+        display: none;
+      }
+    }
+    
+  }
+
+  &__left {
+    position: relative;
+    z-index: 3;
+    &::before {
+      //border: 1px solid red;
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: -52px;
+      bottom: -52px;
+      //top: calc(100% + 32px);
+      right: -20px;
+      width: 20px;
+      height: calc(100% + 52px + 52px);
+      pointer-events: none;
+      background-color: var(--main-white);
+      @media (max-width: 991px) {
+        display: none;
+      }
+    }
+  }
+
+  .section-title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    /* padding-bottom: 52px; */
+
+    @media (max-width: 1300px) {
+      gap: 32px;
+    }
+
+    @media (max-width: 991px) {
+      gap: 24px;
+      padding-bottom: 0;
+    }
+
+    // Серая зона под заголовком. Радиус 24px собран из слоёв фиксированного размера,
+    // а низ обрезает карточка: при открытии одного таба угол не сжимается.
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: calc(100% + 52px);
+      left: -52px;
+      width: calc(100% + 52px);
+      height: 9999px;
+      pointer-events: none;
+      background-color: transparent;
+      background-image:
+        radial-gradient(circle at bottom left, var(--gray-10) 24px, transparent 24px),
+        linear-gradient(var(--gray-10), var(--gray-10)),
+        linear-gradient(var(--gray-10), var(--gray-10));
+      background-repeat: no-repeat;
+      background-size: 24px 24px, calc(100% - 23px) 100%, 24px calc(100% - 23px);
+      background-position: right top, left top, right 23px;
+
+      @media (max-width: 1300px) {
+        left: -32px;
+        width: calc(100% + 32px);
+      }
+
+      @media (max-width: 991px) {
+        content: none;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: calc(100% + 32px);
+      left: -52px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      transform: rotate(180deg);
+
+      /* Используем маску чтобы оставить закрашенной только нижнюю левую четверть */
+      background: var(--gray-10, #F4F5F1);
+      border-bottom-left-radius: 20px;
+
+      /* 
+      Исправляем маску: маска не работала, потому что:
+      - Для mask-image и -webkit-mask-image второй цвет (вне центра) должен быть transparent, а не black.
+      - У -webkit-mask-image не требуется два радиуса, достаточно одного.
+      */
+      -webkit-mask-image: 
+        radial-gradient(circle at bottom left, transparent 20px, black 20px);
+      mask-image: 
+        radial-gradient(circle at bottom left, transparent 20px, black 20px);
+      /* Теперь маска правильно оставляет только нижнюю левую четверть видимой */
+      @media (max-width: 1300px) {
+        left: -32px;
+      }
+      @media (max-width: 991px) {
+        content: none;
+      }
+    }
+
+    p {
+      min-height: 79px;
+      min-width: 0;
+      font-weight: 200;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+      color: var(--main-black-40);
+      overflow-wrap: break-word;
+
+      @media (max-width: 1300px) {
+        font-size: 18px;
+        letter-spacing: 0.18px;
+      }
+
+      @media (max-width: 991px) {
+        min-height: auto;
+        font-size: 16px;
+        letter-spacing: 0.16px;
+      }
+    }
+  }
+
+  &:has(.faq-inner) {
+    .container {
+      position: relative;
+      min-height: 764px;
+      @media (max-width: 1300px) {
+        min-height: 694px;
+      }
+      @media (max-width: 991px) {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+    }
+  }
+  &-inner {
+    width: calc(619 / 1584 * 100%);
+    position: absolute;
+    left: 28px;
+    bottom: 0;
+    z-index: 10;
+    @media (max-width: 1300px) {
+      width: calc(550 / 1224 * 100%);
+    }
+    @media (max-width: 991px) {
+      position: static;
+      width: 100%;
+    }
+    &__top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      @media (max-width: 991px) {
+        gap: 16px;
+      }
+    }
+    &__title {
+      h3 {
+        color: var(--main-black_40, #171A16);
+        font-family: var(--second-family);
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 135%;
+        text-transform: uppercase;
+        @media (max-width: 1300px) {
+          font-size: 20px;
+        }
+        @media (max-width: 991px) {
+          font-size: 18px;
+        }
+      }
+    }
+    &__desc {
+      color: var(--main-black_40, #171A16);
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 200;
+      line-height: 120%;
+      letter-spacing: 0.18px;
+      @media (max-width: 1300px) {
+        font-size: 16px;
+        letter-spacing: 0.16px;
+      }
+      a {
+        color: var(--main-salvia_50, #657E54);
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 200;
+        line-height: 120%;
+        letter-spacing: 0.18px;
+        text-decoration-line: underline;
+        text-decoration-style: solid;
+        text-decoration-skip-ink: auto;
+        text-decoration-thickness: auto;
+        text-underline-offset: auto;
+        text-underline-position: from-font;
+        @media (max-width: 1300px) {
+          font-size: 16px;
+          letter-spacing: 0.16px;
+        }
+      }
+    }
+    &__bottom {
+      .social-links {
+        margin-top: 20px;
+      }
+    }
+  }
+}

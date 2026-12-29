@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Личный кабинет"})
+
+<body>
+  @@include('html/boxs/header.html')
+  <main class="main">
+
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="breadcrumbs__wrapper">
+          <a href="/" class="breadcrumbs__item">Главная</a>
+          <span class="breadcrumbs__item">Личный кабинет</span>
+        </div>
+        <div class="breadcrumbs__back">
+          <a href="#" class="breadcrumbs__back-link">
+            <span class="svg">
+              <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                <use href="img/sprite.svg#arrowBack"></use>
+              </svg>
+            </span>
+            <span class="text">Вернуться назад</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="line-title">
+      <div class="container">
+        <div class="line-title__wrapper">
+          <h1>Личный кабинет</h1>
+        </div>
+      </div>
+    </div>
+    
+    <section class="section account pb-196">
+      <div class="container">
+        <div class="account__content">
+          <aside class="account__aside">
+
+            <nav class="account-menu custom-scroll-horizontal js-custom-scroll-horizontal" aria-label="Разделы личного кабинета">
+              <div class="custom-scroll-horizontal__viewport" tabindex="0">
+                <div class="account-menu__list">
+                  <a href="#" class="account-menu__item">
+                    <span class="text">Мои данные</span>
+                  </a>
+                  <a href="#" class="account-menu__item active">
+                    <span class="text">Мои объявления</span>
+                  </a>
+                  <a href="#" class="account-menu__item">
+                    <span class="text">Создать объявление</span>
+                  </a>
+                  <a href="#" class="account-menu__item">
+                    <span class="text">Центр поддержки </span>
+                  </a>
+                </div>
+              </div>
+              <div class="custom-scroll-horizontal__track" aria-hidden="true">
+                <div class="custom-scroll-horizontal__thumb"></div>
+              </div>
+            </nav>
+
+          </aside>
+          <div class="account__body">
+            <div class="account-main my-posts js-tabs-type-3">
+              <div class="account-main__box">
+                <div class="account-main__line-top">
+                  <h2 class="account-main__title">Мои объявления</h2>
+                  <div class="account-main__desc">
+                    <p>Управляйте публикациями и следите за их статусом</p>
+                  </div>
+                </div>
+                <div class="account-main__box-btn">
+                  <a href="#" class="link-create btn-reset">
+                    <span class="text">+ Создать объявление</span>
+                  </a>
+                </div>
+                <div class="line-choice-listing custom-scroll-horizontal js-custom-scroll-horizontal js-tracking-scroll" aria-label="Статусы объявлений">
+                  <div class="custom-scroll-horizontal__viewport" tabindex="0">
+                    <div class="line-choice-listing__list js-tabs-type-3-btns">
+                      <button class="btn-type-listing btn-reset js-tabs-type-3-btn" type="button" param-tab="all">
+                        <span class="text">Все объявления<i>6</i></span>
+                      </button>
+                      <button class="btn-type-listing btn-reset js-tabs-type-3-btn" type="button" param-tab="111">
+                        <span class="text">Опубликованные<i>1</i></span>
+                      </button>
+                      <button class="btn-type-listing btn-reset js-tabs-type-3-btn" type="button" param-tab="222">
+                        <span class="text">На модерации<i>1</i></span>
+                      </button>
+                      <button class="btn-type-listing btn-reset js-tabs-type-3-btn" type="button" param-tab="333">
+                        <span class="text">Отклоненные<i>1</i></span>
+                      </button>
+                      <button class="btn-type-listing btn-reset js-tabs-type-3-btn" type="button" param-tab="444">
+                        <span class="text">Снятые<i>1</i></span>
+                      </button>
+                      <button class="btn-type-listing btn-reset js-tabs-type-3-btn" type="button" param-tab="555">
+                        <span class="text">Архивные<i>1</i></span>
+                      </button>
+                      <button class="btn-type-listing btn-reset js-tabs-type-3-btn" type="button" param-tab="666">
+                        <span class="text">Черновики<i>1</i></span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="custom-scroll-horizontal__track" aria-hidden="true">
+                    <div class="custom-scroll-horizontal__thumb"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="my-posts js-tabs-type-3-list">
+                <div class="my-posts__item" param-tab="111">
+                  <div class="card-listing-head card-listing-head--published">
+                    <p class="card-listing-head__status">
+                      <span class="card-listing-head__indicator" aria-hidden="true"></span>
+                      <span class="card-listing-head__status-text">Опубликовано</span>
+                    </p>
+                    <p class="card-listing-head__note">Видно на доске объявлений</p>
+                    <div class="card-listing-head__controls">
+                      <a href="#" class="card-listing-head__edit">Редактировать</a>
+                      <button type="button" class="card-listing-head__delete btn-reset">Удалить</button>
+                    </div>
+                  </div>
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/hero/1.png" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="my-posts__item" param-tab="222">
+                  <div class="card-listing-head card-listing-head--moderation">
+                    <p class="card-listing-head__status">
+                      <span class="card-listing-head__indicator" aria-hidden="true"></span>
+                      <span class="card-listing-head__status-text">На модерации</span>
+                    </p>
+                    <p class="card-listing-head__note">Проверяем объявление перед публикацией</p>
+                    <div class="card-listing-head__controls">
+                      <a href="#" class="card-listing-head__edit">Редактировать</a>
+                      <button type="button" class="card-listing-head__delete btn-reset">Удалить</button>
+                    </div>
+                  </div>
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/hero/1.png" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="my-posts__item" param-tab="333">
+                  <div class="card-listing-head card-listing-head--rejected">
+                    <p class="card-listing-head__status">
+                      <span class="card-listing-head__indicator" aria-hidden="true"></span>
+                      <span class="card-listing-head__status-text">Отклонено</span>
+                    </p>
+                    <p class="card-listing-head__note">Уточните финансовые показатели компании</p>
+                    <div class="card-listing-head__controls">
+                      <a href="#" class="card-listing-head__edit">Редактировать</a>
+                      <button type="button" class="card-listing-head__delete btn-reset">Удалить</button>
+                    </div>
+                  </div>
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/hero/1.png" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="my-posts__item" param-tab="444">
+                  <div class="card-listing-head card-listing-head--removed">
+                    <p class="card-listing-head__status">
+                      <span class="card-listing-head__indicator" aria-hidden="true"></span>
+                      <span class="card-listing-head__status-text">Снято</span>
+                    </p>
+                    <p class="card-listing-head__note">Снято с публикации вами</p>
+                    <div class="card-listing-head__controls">
+                      <a href="#" class="card-listing-head__edit">Редактировать</a>
+                      <button type="button" class="card-listing-head__delete btn-reset">Удалить</button>
+                    </div>
+                  </div>
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/hero/1.png" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="my-posts__item" param-tab="555">
+                  <div class="card-listing-head card-listing-head--archive">
+                    <p class="card-listing-head__status">
+                      <span class="card-listing-head__indicator" aria-hidden="true"></span>
+                      <span class="card-listing-head__status-text">Архивное</span>
+                    </p>
+                    <p class="card-listing-head__note">Срок публикации истёк</p>
+                    <div class="card-listing-head__controls">
+                      <a href="#" class="card-listing-head__edit">Редактировать</a>
+                      <button type="button" class="card-listing-head__delete btn-reset">Удалить</button>
+                    </div>
+                  </div>
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/hero/1.png" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="my-posts__item" param-tab="666">
+                  <div class="card-listing-head card-listing-head--draft">
+                    <p class="card-listing-head__status">
+                      <span class="card-listing-head__indicator" aria-hidden="true"></span>
+                      <span class="card-listing-head__status-text">Черновик</span>
+                    </p>
+                    <p class="card-listing-head__note">Объявление на стадии создания</p>
+                    <div class="card-listing-head__controls">
+                      <a href="#" class="card-listing-head__edit">Редактировать</a>
+                      <button type="button" class="card-listing-head__delete btn-reset">Удалить</button>
+                    </div>
+                  </div>
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/hero/1.png" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  @@include('html/boxs/footer.html')
+</body>
+
+</html>

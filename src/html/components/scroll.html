@@ -1,0 +1,32 @@
+<!--
+  Кастомный скролл.
+
+  1. Вставить этот блок в разметку.
+  2. Подключить стили scroll.scss и JS-модуль scroll.js.
+  3. Запустить initCustomScroll() из main.js (уже подключено).
+  4. Стилизовать корень под проект через CSS-переменные.
+     --custom-scroll-height — максимальная высота: если контент ниже,
+     viewport сжимается под него; скролл появляется только при превышении.
+     Трек можно вынести за пределы блока отрицательным offset,
+     например --custom-scroll-track-right: -12px. Родитель при этом
+     не должен обрезать его через overflow: hidden.
+
+  .custom-scroll {
+    --custom-scroll-height: 560px;
+    --custom-scroll-track-width: 6px;
+    --custom-scroll-track-top: 40px;
+    --custom-scroll-track-right: 10px;
+    --custom-scroll-track-bottom: 10px;
+    --custom-scroll-track-color: transparent;
+    --custom-scroll-thumb-color: #15b747;
+    --custom-scroll-thumb-radius: 999px;
+  }
+-->
+<div class="custom-scroll js-custom-scroll">
+  <div class="custom-scroll__viewport" tabindex="0">
+    <!-- контент -->
+  </div>
+  <div class="custom-scroll__track" aria-hidden="true">
+    <div class="custom-scroll__thumb"></div>
+  </div>
+</div>

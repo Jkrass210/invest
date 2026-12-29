@@ -1,0 +1,79 @@
+.list-bottom-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+
+  @media (max-width: 991px) {
+    gap: 16px;
+  }
+}
+
+.list-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px 32px;
+  flex-wrap: wrap;
+  @media (max-width: 1550px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+  }
+}
+
+.list-listing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  @media (max-width: 1550px) {
+    gap: 8px;
+  }
+  > li {
+    display: none;
+    &.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+}
+
+.list-indicators {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  @media (max-width: 1550px) {
+    gap: 20px;
+  }
+  @media (max-width: 1150px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.list-radio-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.list-additional {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  @media (max-width: 1550px) {
+    gap: 20px;
+  }
+  @media (max-width: 1150px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
+}

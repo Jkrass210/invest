@@ -1,0 +1,133 @@
+.list-moderation {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--gray-20, #e6e9e2);
+
+    @media (max-width: 991px) {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      align-items: start;
+      column-gap: 12px;
+      row-gap: 8px;
+      padding: 16px 0;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--main-salvia-50, #657e54);
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__icon-ok {
+    display: block;
+  }
+
+  &__icon-error {
+    display: none;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+
+    @media (max-width: 991px) {
+      grid-column: 2;
+      grid-row: 1;
+      gap: 8px;
+    }
+  }
+
+  &__name,
+  &__desc {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  &__name {
+    color: var(--main-black-40, #171a16);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.35;
+  }
+
+  &__desc {
+    color: var(--gray-70, #6e786c);
+    font-size: 15px;
+    font-weight: 200;
+    line-height: 1.4;
+  }
+
+  &__link {
+    flex-shrink: 0;
+    max-width: 100%;
+    color: var(--main-salvia-50, #657e54);
+    font-size: 16px;
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: 0.32px;
+    overflow-wrap: break-word;
+
+    @media (max-width: 991px) {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: start;
+    }
+
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+
+    @media (min-width: 992px) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+      }
+    }
+  }
+
+  // error — пункт не заполнен или содержит ошибку
+  &__item.error {
+    .list-moderation__icon {
+      color: var(--main-error, #b3443b);
+    }
+
+    .list-moderation__icon .list-moderation__icon-ok {
+      display: none;
+    }
+
+    .list-moderation__icon .list-moderation__icon-error {
+      display: block;
+    }
+
+    .list-moderation__desc,
+    .list-moderation__link {
+      color: var(--main-error, #b3443b);
+    }
+  }
+}

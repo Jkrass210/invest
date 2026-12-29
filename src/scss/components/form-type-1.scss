@@ -1,0 +1,28 @@
+.form-type-1 {
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    @media (max-width: 991px) {
+      gap: 16px;
+    }
+  }
+  &__group-input {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    @media (max-width: 991px) {
+      gap: 12px;
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+  &__group-btn {
+    .btn-type-submit {
+      width: 273px;
+      max-width: 100%;
+      @media (max-width: 991px) {
+        width: 100%;
+      }
+    }
+  }
+}

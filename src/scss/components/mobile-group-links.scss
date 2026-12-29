@@ -1,0 +1,13 @@
+.mobile-group-links {
+  @media (max-width: 991px) {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    .link-login, .link-addan {
+      width: 100%;
+      height: 52px;
+      font-size: 17px;
+    }
+  }
+}

@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Объявления"})
+
+<body>
+  @@include('html/boxs/header.html')
+  <main class="main">
+
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="breadcrumbs__wrapper">
+          <a href="/" class="breadcrumbs__item">Главная</a>
+          <span class="breadcrumbs__item">Объявления</span>
+        </div>
+        <div class="breadcrumbs__back">
+          <a href="#" class="breadcrumbs__back-link">
+            <span class="svg">
+              <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                <use href="img/sprite.svg#arrowBack"></use>
+              </svg>
+            </span>
+            <span class="text">Вернуться назад</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="line-title">
+      <div class="container">
+        <div class="line-title__wrapper">
+          <h1>Доска объявлений</h1>
+        </div>
+      </div>
+    </div>
+    
+    <section class="section board-listing pb-196">
+      <div class="container">
+        <div class="board-listing__content">
+          <div class="board-listing__left">
+            <div class="filter-open-wrap">
+              <button class="filter-open btn-reset js-filter-open" type="button" aria-expanded="false" aria-controls="board-filter">
+                <span class="filter-open__text">Фильтр</span>
+                <span class="filter-open__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <use href="img/sprite.svg#filterSliders"></use>
+                  </svg>
+                </span>
+              </button>
+              <button class="filter-open__clear btn-reset js-filter-clear-all hidden" type="button" aria-label="Очистить все">
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                  <use href="img/sprite.svg#closeSm"></use>
+                </svg>
+              </button>
+            </div>
+            <!--
+              data-available на календаре — JSON-массив дат YYYY-MM-DD.
+              Выбранный диапазон: input[name=date_from], input[name=date_to], data-date-from и data-date-to.
+            -->
+            <form class="filter js-filter" id="board-filter" action="#" method="get">
+              <span class="filter__chevron" aria-hidden="true"></span>
+              <div class="filter__top">
+                <h2 class="filter__title">Фильтр</h2>
+                <button class="filter__close btn-reset js-filter-close" type="button" aria-label="Закрыть фильтр">
+                  <svg width="12" height="12" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                    <use href="img/sprite.svg#closeSm"></use>
+                  </svg>
+                </button>
+              </div>
+              <div class="filter__main">
+                <div class="filter__group">
+                  <p class="filter__label" id="filter-invest-label">Сумма инвестиций ₽</p>
+                  <div class="filter__range" role="group" aria-labelledby="filter-invest-label">
+                    <label class="filter__field">
+                      <input class="filter__input" type="text" inputmode="numeric" pattern="[0-9]*" name="invest_from" placeholder="От ₽" aria-label="Сумма инвестиций от" autocomplete="off">
+                    </label>
+                    <label class="filter__field">
+                      <input class="filter__input" type="text" inputmode="numeric" pattern="[0-9]*" name="invest_to" placeholder="До ₽" aria-label="Сумма инвестиций до" autocomplete="off">
+                    </label>
+                  </div>
+                </div>
+
+                <div class="filter__selects">
+                  <div class="filter-dropdown js-filter-dropdown" data-filter="ad_type">
+                    <div class="filter-dropdown__control">
+                      <button class="filter-dropdown__btn btn-reset js-filter-dropdown-btn" type="button" aria-expanded="false">
+                        <span class="filter-dropdown__label">Тип объявления</span>
+                        <span class="filter-dropdown__chevron" aria-hidden="true">
+                          <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                            <use href="img/sprite.svg#chevronDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="filter-dropdown__clear btn-reset js-filter-clear hidden" type="button" aria-label="Сбросить тип объявления">
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#closeSm"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="filter-dropdown__panel" aria-hidden="true">
+                      <div class="filter-dropdown__drill">
+                        <button class="filter-dropdown__back btn-reset js-filter-back" type="button">
+                          <span class="svg" aria-hidden="true">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </span>
+                          <span class="filter-dropdown__back-text">Вернуться назад</span>
+                          <span class="filter-dropdown__inline-title">Тип объявления</span>
+                        </button>
+                      </div>
+                      <p class="filter-dropdown__screen-title">Тип объявления</p>
+                      <label class="filter-dropdown__search">
+                        <span class="filter-dropdown__search-icon" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <use href="img/sprite.svg#search"></use>
+                          </svg>
+                        </span>
+                        <input class="js-filter-search" type="search" placeholder="Поиск" aria-label="Поиск по типу объявления" autocomplete="off" spellcheck="false">
+                      </label>
+                      <div class="custom-scroll js-custom-scroll filter-dropdown__scroll">
+                        <div class="custom-scroll__viewport" tabindex="0">
+                          <div class="filter-dropdown__list" role="radiogroup" aria-label="Тип объявления">
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="ad_type" value="invest">
+                              <span class="filter-dropdown__option-text">Инвестиции</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="ad_type" value="sale">
+                              <span class="filter-dropdown__option-text">Продажа бизнеса</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="ad_type" value="franchise">
+                              <span class="filter-dropdown__option-text">Франшиза</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="ad_type" value="startup">
+                              <span class="filter-dropdown__option-text">Стартап</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="ad_type" value="ready">
+                              <span class="filter-dropdown__option-text">Готовый бизнес</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div class="custom-scroll__track" aria-hidden="true">
+                          <div class="custom-scroll__thumb"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="filter-dropdown js-filter-dropdown" data-filter="region">
+                    <div class="filter-dropdown__control">
+                      <button class="filter-dropdown__btn btn-reset js-filter-dropdown-btn" type="button" aria-expanded="false">
+                        <span class="filter-dropdown__label">Регион</span>
+                        <span class="filter-dropdown__chevron" aria-hidden="true">
+                          <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                            <use href="img/sprite.svg#chevronDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="filter-dropdown__clear btn-reset js-filter-clear hidden" type="button" aria-label="Сбросить регион">
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#closeSm"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="filter-dropdown__panel" aria-hidden="true">
+                      <div class="filter-dropdown__drill">
+                        <button class="filter-dropdown__back btn-reset js-filter-back" type="button">
+                          <span class="svg" aria-hidden="true">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </span>
+                          <span class="filter-dropdown__back-text">Вернуться назад</span>
+                          <span class="filter-dropdown__inline-title">Регион</span>
+                        </button>
+                      </div>
+                      <p class="filter-dropdown__screen-title">Регион</p>
+                      <label class="filter-dropdown__search">
+                        <span class="filter-dropdown__search-icon" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <use href="img/sprite.svg#search"></use>
+                          </svg>
+                        </span>
+                        <input class="js-filter-search" type="search" placeholder="Поиск" aria-label="Поиск по региону" autocomplete="off" spellcheck="false">
+                      </label>
+                      <div class="custom-scroll js-custom-scroll filter-dropdown__scroll">
+                        <div class="custom-scroll__viewport" tabindex="0">
+                          <div class="filter-dropdown__list" role="radiogroup" aria-label="Регион">
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="adygea">
+                              <span class="filter-dropdown__option-text">Республика Адыгея</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="altai">
+                              <span class="filter-dropdown__option-text">Республика Алтай</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="bashkortostan">
+                              <span class="filter-dropdown__option-text">Республика Башкортостан</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="buryatia">
+                              <span class="filter-dropdown__option-text">Республика Бурятия</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="dagestan">
+                              <span class="filter-dropdown__option-text">Республика Дагестан</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="ingushetia">
+                              <span class="filter-dropdown__option-text">Республика Ингушетия</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="kalmykia">
+                              <span class="filter-dropdown__option-text">Республика Калмыкия</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="karelia">
+                              <span class="filter-dropdown__option-text">Республика Карелия</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="region" value="komi">
+                              <span class="filter-dropdown__option-text">Республика Коми</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div class="custom-scroll__track" aria-hidden="true">
+                          <div class="custom-scroll__thumb"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="filter-dropdown js-filter-dropdown" data-filter="city">
+                    <div class="filter-dropdown__control">
+                      <button class="filter-dropdown__btn btn-reset js-filter-dropdown-btn" type="button" aria-expanded="false">
+                        <span class="filter-dropdown__label">Город</span>
+                        <span class="filter-dropdown__chevron" aria-hidden="true">
+                          <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                            <use href="img/sprite.svg#chevronDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="filter-dropdown__clear btn-reset js-filter-clear hidden" type="button" aria-label="Сбросить город">
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#closeSm"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="filter-dropdown__panel" aria-hidden="true">
+                      <div class="filter-dropdown__drill">
+                        <button class="filter-dropdown__back btn-reset js-filter-back" type="button">
+                          <span class="svg" aria-hidden="true">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </span>
+                          <span class="filter-dropdown__back-text">Вернуться назад</span>
+                          <span class="filter-dropdown__inline-title">Город</span>
+                        </button>
+                      </div>
+                      <p class="filter-dropdown__screen-title">Город</p>
+                      <label class="filter-dropdown__search">
+                        <span class="filter-dropdown__search-icon" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <use href="img/sprite.svg#search"></use>
+                          </svg>
+                        </span>
+                        <input class="js-filter-search" type="search" placeholder="Поиск" aria-label="Поиск по городу" autocomplete="off" spellcheck="false">
+                      </label>
+                      <div class="custom-scroll js-custom-scroll filter-dropdown__scroll">
+                        <div class="custom-scroll__viewport" tabindex="0">
+                          <div class="filter-dropdown__list" role="radiogroup" aria-label="Город">
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="moscow">
+                              <span class="filter-dropdown__option-text">Москва</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="spb">
+                              <span class="filter-dropdown__option-text">Санкт-Петербург</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="ekb">
+                              <span class="filter-dropdown__option-text">Екатеринбург</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="kazan">
+                              <span class="filter-dropdown__option-text">Казань</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="nsk">
+                              <span class="filter-dropdown__option-text">Новосибирск</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="krasnodar">
+                              <span class="filter-dropdown__option-text">Краснодар</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="nn">
+                              <span class="filter-dropdown__option-text">Нижний Новгород</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="radio" name="city" value="samara">
+                              <span class="filter-dropdown__option-text">Самара</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div class="custom-scroll__track" aria-hidden="true">
+                          <div class="custom-scroll__thumb"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="filter-dropdown filter-dropdown--multi js-filter-dropdown" data-filter="org_form">
+                    <div class="filter-dropdown__control">
+                      <button class="filter-dropdown__btn btn-reset js-filter-dropdown-btn" type="button" aria-expanded="false">
+                        <span class="filter-dropdown__label">Организационная форма</span>
+                        <span class="filter-dropdown__badge js-filter-badge hidden">0</span>
+                        <span class="filter-dropdown__chevron" aria-hidden="true">
+                          <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                            <use href="img/sprite.svg#chevronDown"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="filter-dropdown__clear btn-reset js-filter-clear hidden" type="button" aria-label="Сбросить организационную форму">
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#closeSm"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="filter-dropdown__panel" aria-hidden="true">
+                      <div class="filter-dropdown__drill">
+                        <button class="filter-dropdown__back btn-reset js-filter-back" type="button">
+                          <span class="svg" aria-hidden="true">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </span>
+                          <span class="filter-dropdown__back-text">Вернуться назад</span>
+                          <span class="filter-dropdown__inline-title">Организационная форма</span>
+                        </button>
+                      </div>
+                      <p class="filter-dropdown__screen-title">Организационная форма</p>
+                      <label class="filter-dropdown__search">
+                        <span class="filter-dropdown__search-icon" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <use href="img/sprite.svg#search"></use>
+                          </svg>
+                        </span>
+                        <input class="js-filter-search" type="search" placeholder="Поиск" aria-label="Поиск по организационной форме" autocomplete="off" spellcheck="false">
+                      </label>
+                      <div class="custom-scroll js-custom-scroll filter-dropdown__scroll">
+                        <div class="custom-scroll__viewport" tabindex="0">
+                          <div class="filter-dropdown__list" role="group" aria-label="Организационная форма">
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="checkbox" name="org_form[]" value="ooo">
+                              <span class="filter-dropdown__box" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                  <use href="img/sprite.svg#check"></use>
+                                </svg>
+                              </span>
+                              <span class="filter-dropdown__option-text">ООО</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="checkbox" name="org_form[]" value="ip">
+                              <span class="filter-dropdown__box" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                  <use href="img/sprite.svg#check"></use>
+                                </svg>
+                              </span>
+                              <span class="filter-dropdown__option-text">ИП</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="checkbox" name="org_form[]" value="ao">
+                              <span class="filter-dropdown__box" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                  <use href="img/sprite.svg#check"></use>
+                                </svg>
+                              </span>
+                              <span class="filter-dropdown__option-text">АО</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="checkbox" name="org_form[]" value="pao">
+                              <span class="filter-dropdown__box" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                  <use href="img/sprite.svg#check"></use>
+                                </svg>
+                              </span>
+                              <span class="filter-dropdown__option-text">ПАО</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="checkbox" name="org_form[]" value="nko">
+                              <span class="filter-dropdown__box" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                  <use href="img/sprite.svg#check"></use>
+                                </svg>
+                              </span>
+                              <span class="filter-dropdown__option-text">НКО</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="checkbox" name="org_form[]" value="ano">
+                              <span class="filter-dropdown__box" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                  <use href="img/sprite.svg#check"></use>
+                                </svg>
+                              </span>
+                              <span class="filter-dropdown__option-text">АНО</span>
+                            </label>
+                            <label class="filter-dropdown__option">
+                              <input class="js-filter-option" type="checkbox" name="org_form[]" value="kfh">
+                              <span class="filter-dropdown__box" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                  <use href="img/sprite.svg#check"></use>
+                                </svg>
+                              </span>
+                              <span class="filter-dropdown__option-text">КФХ</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div class="custom-scroll__track" aria-hidden="true">
+                          <div class="custom-scroll__thumb"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="filter-datepicker js-filter-datepicker" data-available='["2026-10-01","2026-10-02","2026-10-03","2026-10-04","2026-10-05","2026-10-06","2026-10-08","2026-10-09","2026-10-10","2026-10-11","2026-10-12","2026-10-13","2026-10-15","2026-10-16","2026-10-17","2026-10-18","2026-10-19","2026-10-20","2026-10-22","2026-10-23","2026-10-24","2026-10-25","2026-10-26","2026-10-27","2026-10-29","2026-10-30","2026-10-31","2026-11-01","2026-11-02","2026-11-03","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-31"]'>
+                    <input type="hidden" name="date_from" value="">
+                    <input type="hidden" name="date_to" value="">
+                    <div class="filter-datepicker__control">
+                      <button class="filter-datepicker__btn btn-reset js-filter-datepicker-btn" type="button" aria-expanded="false">
+                        <span class="filter-datepicker__label">Дата публикации</span>
+                        <span class="filter-datepicker__icon" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <use href="img/sprite.svg#calendar"></use>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="filter-datepicker__reset btn-reset js-filter-datepicker-reset hidden" type="button" aria-label="Сбросить дату публикации">
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#closeSm"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="filter-datepicker__panel" aria-hidden="true">
+                      <div class="filter-datepicker__drill">
+                        <button class="filter-datepicker__back btn-reset js-filter-back" type="button">
+                          <span class="svg" aria-hidden="true">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </span>
+                          <span class="filter-datepicker__back-text">Вернуться назад</span>
+                          <span class="filter-datepicker__inline-title">Дата публикации</span>
+                        </button>
+                      </div>
+                      <p class="filter-datepicker__screen-title">Дата публикации</p>
+                      <div class="filter-datepicker__nav">
+                        <div class="filter-datepicker__nav-row">
+                          <button class="filter-datepicker__step btn-reset js-filter-year-prev" type="button" aria-label="Предыдущий год">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none" aria-hidden="true">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </button>
+                          <div class="filter-datepicker__picker">
+                            <button class="filter-datepicker__switch btn-reset js-filter-year" type="button" aria-expanded="false">
+                              <span class="js-filter-year-label">2026</span>
+                              <svg width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true">
+                                <use href="img/sprite.svg#chevronDown"></use>
+                              </svg>
+                            </button>
+                            <div class="filter-datepicker__menu">
+                              <div class="custom-scroll js-custom-scroll filter-datepicker__menu-scroll">
+                                <div class="custom-scroll__viewport" tabindex="0">
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2018">2018</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2019">2019</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2020">2020</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2021">2021</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2022">2022</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2023">2023</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2024">2024</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2025">2025</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2026">2026</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2027">2027</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2028">2028</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2029">2029</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2030">2030</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2031">2031</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-year-option" type="button" data-year="2032">2032</button>
+                                </div>
+                                <div class="custom-scroll__track" aria-hidden="true">
+                                  <div class="custom-scroll__thumb"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <button class="filter-datepicker__step filter-datepicker__step--next btn-reset js-filter-year-next" type="button" aria-label="Следующий год">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none" aria-hidden="true">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </button>
+                        </div>
+                        <div class="filter-datepicker__nav-row">
+                          <button class="filter-datepicker__step btn-reset js-filter-month-prev" type="button" aria-label="Предыдущий месяц">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none" aria-hidden="true">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </button>
+                          <div class="filter-datepicker__picker">
+                            <button class="filter-datepicker__switch btn-reset js-filter-month" type="button" aria-expanded="false">
+                              <span class="js-filter-month-label">Ноябрь</span>
+                              <svg width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true">
+                                <use href="img/sprite.svg#chevronDown"></use>
+                              </svg>
+                            </button>
+                            <div class="filter-datepicker__menu">
+                              <div class="custom-scroll js-custom-scroll filter-datepicker__menu-scroll">
+                                <div class="custom-scroll__viewport" tabindex="0">
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="0">Январь</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="1">Февраль</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="2">Март</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="3">Апрель</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="4">Май</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="5">Июнь</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="6">Июль</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="7">Август</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="8">Сентябрь</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="9">Октябрь</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="10">Ноябрь</button>
+                                  <button class="filter-datepicker__menu-item btn-reset js-filter-month-option" type="button" data-month="11">Декабрь</button>
+                                </div>
+                                <div class="custom-scroll__track" aria-hidden="true">
+                                  <div class="custom-scroll__thumb"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <button class="filter-datepicker__step filter-datepicker__step--next btn-reset js-filter-month-next" type="button" aria-label="Следующий месяц">
+                            <svg width="11" height="8" viewBox="0 0 11 8" fill="none" aria-hidden="true">
+                              <use href="img/sprite.svg#arrowBack"></use>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="filter-datepicker__weekdays" aria-hidden="true">
+                        <span>Пн</span>
+                        <span>Вт</span>
+                        <span>Ср</span>
+                        <span>Чт</span>
+                        <span>Пт</span>
+                        <span>Сб</span>
+                        <span>Вс</span>
+                      </div>
+                      <div class="filter-datepicker__grid js-filter-date-grid"></div>
+                      <p class="filter-datepicker__range js-filter-date-range" aria-live="polite"></p>
+                      <div class="filter-datepicker__actions">
+                        <button class="filter-datepicker__clear btn-reset js-filter-date-clear" type="button">Очистить</button>
+                        <button class="filter-datepicker__apply btn-reset js-filter-date-apply" type="button">Применить</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="filter__group">
+                  <p class="filter__label" id="filter-revenue-label">Годовая выручка ₽</p>
+                  <div class="filter__range" role="group" aria-labelledby="filter-revenue-label">
+                    <label class="filter__field">
+                      <input class="filter__input" type="text" inputmode="numeric" pattern="[0-9]*" name="revenue_from" placeholder="От ₽" aria-label="Годовая выручка от" autocomplete="off">
+                    </label>
+                    <label class="filter__field">
+                      <input class="filter__input" type="text" inputmode="numeric" pattern="[0-9]*" name="revenue_to" placeholder="До ₽" aria-label="Годовая выручка до" autocomplete="off">
+                    </label>
+                  </div>
+                </div>
+
+                <button class="filter__reset btn-reset js-filter-clear-all" type="button">
+                  <span>Очистить все</span>
+                  <span class="filter__reset-icon" aria-hidden="true">
+                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                      <use href="img/sprite.svg#closeSm"></use>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="board-listing__right js-tabs-type-3">
+            <div class="board-listing__line-choice">
+              <div class="board-listing__choice-group">
+                <!-- <div class="drop-down-type-3 js-drop-down-type-3 hide-mobile">
+                  <button class="drop-down-type-3__btn btn-reset js-drop-down-type-3-btn" type="button">
+                    <span class="text">Все</span>
+                    <span class="svg">
+                      <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                        <use href="img/sprite.svg#chevronDown"></use>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="drop-down-type-3__opations js-drop-down-type-3-opations js-tabs-type-3-btns">
+                    <button class="drop-down-type-3__option btn-reset js-drop-down-type-3-option js-tabs-type-3-btn" type="button" param-tab="all">
+                      <span class="text">Все</span>
+                    </button>
+                    <button class="drop-down-type-3__option btn-reset js-drop-down-type-3-option js-tabs-type-3-btn" type="button" param-tab="111">
+                      <span class="text">Инвесторам</span>
+                    </button>
+                    <button class="drop-down-type-3__option btn-reset js-drop-down-type-3-option js-tabs-type-3-btn" type="button" param-tab="222">
+                      <span class="text">Бизнесу</span>
+                    </button>
+                  </div>
+                </div> -->
+                
+                <div class="drop-down-type-3 js-drop-down-type-3">
+                  <button class="drop-down-type-3__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="new">
+                    <span class="text">Сначала новые</span>
+                    <span class="svg">
+                      <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                        <use href="img/sprite.svg#chevronDown"></use>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="drop-down-type-3__opations js-drop-down-type-3-opations">
+                    <button class="drop-down-type-3__option btn-reset js-drop-down-type-3-option" type="button" data-value="new">
+                      <span class="text">Сначала новые</span>
+                    </button>
+                    <button class="drop-down-type-3__option btn-reset js-drop-down-type-3-option" type="button" data-value="old">
+                      <span class="text">Сначала старые</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="drop-down-type-3 js-drop-down-type-3">
+                  <button class="drop-down-type-3__btn btn-reset js-drop-down-type-3-btn" type="button" data-value="11">
+                    <span class="text">По возрастанию</span>
+                    <span class="svg">
+                      <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                        <use href="img/sprite.svg#chevronDown"></use>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="drop-down-type-3__opations js-drop-down-type-3-opations">
+                    <button class="drop-down-type-3__option btn-reset js-drop-down-type-3-option" type="button" data-value="11">
+                      <span class="text">По возрастанию</span>
+                    </button>
+                    <button class="drop-down-type-3__option btn-reset js-drop-down-type-3-option" type="button" data-value="222">
+                      <span class="text">По убыванию</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="board-listing__tabs js-tabs-type-3-btns">
+                <button class="board-listing__tabs-btn btn-reset js-tabs-type-3-btn" param-tab="all">
+                  <span class="text">Все</span>
+                </button>
+                <button class="board-listing__tabs-btn btn-reset js-tabs-type-3-btn" param-tab="111">
+                  <span class="text">Инвесторам</span>
+                </button>
+                <button class="board-listing__tabs-btn btn-reset js-tabs-type-3-btn" param-tab="222">
+                  <span class="text">Бизнесу</span>
+                </button>
+              </div>
+              
+            </div>
+
+            <div class="board-listing__box-list">
+              <ul class="list-reset list-listing js-tabs-type-3-list">
+                <li param-tab="111">
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/hero/1.png" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния sefseg sgert ertert eertwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+                <li param-tab="222">
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. ssdfsdf serfwefwef</span>
+                        <!-- <span class="card-listing__views tag-top">1000000</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «wegweg wewefwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса ewef</span>
+                        <span class="tag-bt">Финансы и банки sefwefwef</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum porro aut fugiat ex odit fugit ad, id vel repellendus, tempore illo aperiam quam dignissimos distinctio natus voluptate officia ducimus iste.</p>
+                          <ul>
+                            <li>sdfsdfsdfsdf sesgweerge erger</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem earum cum minima impedit expedita nulla aliquid unde facilis fugiat, laborum optio pariatur ex quidem dolore obcaecati quo inventore? Laudantium, sapiente.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae accusamus nesciunt laboriosam debitis nisi incidunt officiis cumque tempore velit, unde illum molestias magni dolor delectus, tenetur maxime, suscipit excepturi aut?</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">40%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+                <li param-tab="222">
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. Екатеринбург</span>
+                        <!-- <span class="card-listing__views tag-top">532</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «Молния»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса</span>
+                        <span class="tag-bt">Финансы и банки</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">100%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+                <li param-tab="222">
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. ssdfsdf serfwefwef</span>
+                        <!-- <span class="card-listing__views tag-top">1000000</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «wegweg wewefwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса ewef</span>
+                        <span class="tag-bt">Финансы и банки sefwefwef</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                          <ul>
+                            <li>sdfsdfsdfsdf sesgweerge erger</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem earum cum minima impedit expedita nulla aliquid unde facilis fugiat, laborum optio pariatur ex quidem dolore obcaecati quo inventore? Laudantium, sapiente.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae accusamus nesciunt laboriosam debitis nisi incidunt officiis cumque tempore velit, unde illum molestias magni dolor delectus, tenetur maxime, suscipit excepturi aut?</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">40%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+                <li param-tab="222">
+                  <article class="card-listing">
+                    <div class="card-listing__box-save">
+                      <a href="#" class="card-listing__link-save" aria-label="Сохранить">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+                          <use href="img/sprite.svg#saveCard"></use>
+                        </svg>
+                      </a>
+                    </div>
+                    <a href="#" class="card-listing__swiper">
+                      <div class="swiper-listing-card swiper-container load">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                          <div class="swiper-slide">
+                            <div class="card-listing__img">
+                              <img class="Load" img-lazy data-src="img/card-listing/1.jpg" alt="img">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-listing-card-pagination"></div>
+                      </div>
+                    </a>
+                    <div class="card-listing__box-info">
+                      <div class="card-listing__group-data-local-views">
+                        <span class="card-listing__data tag-top">10.09.2026</span>
+                        <span class="card-listing__local tag-top">г. ssdfsdf serfwefwef</span>
+                        <!-- <span class="card-listing__views tag-top">1000000</span>  для второй-->
+                      </div>
+                      <div class="card-listing__title">
+                        <a href="#" class="card-listing__title-text">ООО «wegweg wewefwe»</a>
+                      </div>
+                      <div class="card-listing__group-tags">
+                        <span class="tag-bt">Продажа бизнеса ewef</span>
+                        <span class="tag-bt">Финансы и банки sefwefwef</span>
+                      </div>
+                    </div>
+                    <div class="card-listing__desc" tabindex="0">
+                      <div class="card-listing__desc-text">
+                        <p class="card-listing__desc-label">Описание</p>
+                        <div class="card-listing__desc-body">
+                          <p>Продажа сервиса проверки контрагентов и их финансовой истории. Этот сервис позволяет быстро и эффективно оценить надежность партнеров, а также получить доступ к их кредитной истории и финансовым отчетам. Мы предлагаем удобный интерфейс и высокую степень защиты данных, что делает использование нашего сервиса безопасным и надежным.</p>
+                          <ul>
+                            <li>sdfsdfsdfsdf sesgweerge erger</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem earum cum minima impedit expedita nulla aliquid unde facilis fugiat, laborum optio pariatur ex quidem dolore obcaecati quo inventore? Laudantium, sapiente.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae accusamus nesciunt laboriosam debitis nisi incidunt officiis cumque tempore velit, unde illum molestias magni dolor delectus, tenetur maxime, suscipit excepturi aut?</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-listing__box-price-link">
+                      <div class="card-listing__top-price">
+                        <div class="card-listing__price">
+                          <span>Стоимость</span>
+                          <span class="invest">1 156.000 ₽</span>
+                        </div>
+                        <div class="card-listing__price">
+                          <span>Доля</span>
+                          <span class="invest">40%</span>
+                        </div>
+                      </div>
+                      <div class="card-listing__bottom-link">
+                        <a href="#" class="card-listing__link-more">
+                          <span class="text">Подробнее</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              </ul>
+              <div class="pagination-list-type-1">
+                <!-- при добавлении класса .load к кнопке, добавляется анимация загрузки -->
+                <button class="pagination-list-type-1__btn btn-reset load">
+                  <span class="text">Загрузить ещё</span>
+                  <span class="load-text">Загружаем ещё</span>
+                  <span class="load"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section seo-text pb-196">
+      <div class="container">
+        <div class="section-title">
+          <h2>заголовок для seo-текста</h2>
+        </div>
+        <div class="seo-text__content">
+          <div class="seo-text__text">
+            <p>«Инвест-тусовка» — это современная экосистема и надёжная платформа, созданная специально для тех, кто стремится выгодно купить или продать готовый бизнес. Мы объединяем предпринимателей, собственников компаний и частных инвесторов в единое пространство, где каждая сделка становится прозрачной, безопасной и юридически чистой. Независимо от того, ищете ли вы масштабируемый стартап для вложений или планируете выгодно передать своё дело в надёжные руки, наша площадка предоставляет все необходимые инструменты для быстрого и эффективного поиска контрагентов.</p>
+            <p>Вектор развития современного рынка требует гибких и точечных решений, поэтому инвестиции в бизнес с нашей помощью становятся доступными как для опытных игроков, так и для начинающих инвесторов. На платформе представлен широкий каталог актуальных коммерческих предложений, франшиз и инвестиционных проектов в различных секторах экономики. Мы тщательно проверяем каждую публикацию, помогаем провести предварительную оценку активов и создаём максимально комфортные условия для прямого диалога между покупателем и продавцом без лишних посредников.</p>
+            <p>Выбирая компанию «Инвест-тусовка», вы получаете не просто доску объявлений, а полноценное бизнес-сообщество и экспертную поддержку на каждом этапе заключения сделки. Мы активно внедряем передовые технологии интернет-маркетинга и SEO-оптимизации, чтобы ваши предложения мгновенно находили целевую аудиторию, а поисковые системы ранжировали их на верхних строчках. Доверьте нам свои инвестиционные цели, развивайте свой капитал и находите перспективные точки роста вместе с лидерами рынка.</p>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  @@include('html/boxs/footer.html')
+</body>
+
+</html>

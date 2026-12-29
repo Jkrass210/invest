@@ -1,0 +1,15 @@
+.account-main > .my-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.my-posts__item {
+  min-width: 0;
+  display: none;
+  &.active {
+    display: block;
+    animation: fadeIn 0.4s ease-in-out;
+  }
+}

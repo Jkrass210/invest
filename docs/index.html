@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список страниц - lidinvest</title>
+  <link rel="preload" href="fonts/Geologica-Light.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="fonts/Geologica-ExtraLight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Unbounded-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cygre-book.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /*
+      @font-face в шапке, сразу после preload: браузер начинает качать woff2
+      до style.css и не скачивает файл второй раз (url и crossorigin совпадают).
+      Запасной Arial подогнан по метрикам кириллицы, поэтому подмена почти не двигает текст.
+    */
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-Light.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-ExtraLight.woff2") format("woff2");
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Unbounded";
+      src: url("fonts/Unbounded-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Cygre Book";
+      src: url("fonts/cygre-book.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 300;
+      font-style: normal;
+      size-adjust: 106.91%;
+      ascent-override: 91.2%;
+      descent-override: 25.72%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 200;
+      font-style: normal;
+      size-adjust: 104.92%;
+      ascent-override: 92.93%;
+      descent-override: 26.21%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Unbounded Fallback";
+      src: local("Arial");
+      font-weight: 500;
+      font-style: normal;
+      size-adjust: 142.88%;
+      ascent-override: 56.34%;
+      descent-override: 13.65%;
+      line-gap-override: 13.3%;
+    }
+
+    @font-face {
+      font-family: "Cygre Fallback";
+      src: local("Arial");
+      font-weight: 400;
+      font-style: normal;
+      size-adjust: 103.9%;
+      ascent-override: 77%;
+      descent-override: 19.25%;
+      line-gap-override: 8.66%;
+    }
+
+    :root {
+      --font-family: "Geologica", "Geologica Fallback", sans-serif;
+      --second-family: "Unbounded", "Unbounded Fallback", sans-serif;
+      --third-family: "Cygre Book", "Cygre Fallback", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+    }
+  </style>
+  <link href="css/normalize.min.css?_v=20261202130116" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20261202130116" rel="stylesheet">
+  <link href="css/style.css?_v=20261202130116" rel="stylesheet">
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20261202130116"></script>
+  
+  <script src="js/jquery-3.7.1.min.js?_v=20261202130116" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20261202130116" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20261202130116" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20261202130116" defer></script>
+  <script src="js/fslightbox.js?_v=20261202130116" defer></script>
+  <script type="module" src="js/imgLazy.js?_v=20261202130116" defer></script>
+  <script type="module" src="js/main.js?_v=20261202130116"></script>
+  <!--<picture><source data-srcset="img/..." srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  img-lazy data-src="img/..." alt="..." ></picture>разметка для того чтобы картинка загружалась с оптимизацией только когда попадает в облость видимости при загрузке на img добавляется класс .Load при успехе удаляется при ошибке загрузки добаляется класс .load--error-->
+</head>
+
+  <style>
+    html,
+    body,
+    .page-wrapper {
+      height: 100%;
+    }
+    .page-wrapper {
+      overflow: auto;
+    }
+    .pages-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+    .pages-intro__logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 200px;
+      font-family: var(--font-family);
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--main-black-40);
+      border: 2px solid var(--main-salvia-40);
+    }
+    .pages-intro__list {
+      margin: 0;
+      padding: 60px 0 0 20px;
+      list-style-type: none;
+      border-left: 2px solid var(--main-salvia-40);
+    }
+    .pages-intro__list > li {
+      position: relative;
+    }
+    .pages-intro__list > li:not(:last-child) {
+      margin-bottom: 16px;
+    }
+    .pages-intro__list > li:before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 2px);
+      right: calc(100% + 10px);
+      transform: translateY(-50%);
+      display: block;
+      width: 10px;
+      height: 2px;
+      background: var(--main-salvia-40);
+    }
+    .pages-intro__list > li > a {
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 600px;
+      color: var(--main-black-40);
+    }
+    .pages-intro__list > li > a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <body>
+    <div class="pages-intro">
+      <div class="pages-intro__logo" style="min-height: 50px;">
+        <img class="Load" img-lazy data-src="img/logo/desktop_logo.svg" alt="logo">
+      </div>
+      <ul class="pages-intro__list">
+        <li>
+          <a href="main.html">Главная страница</a>
+        </li>
+        <li>
+          <a href="faq.html">Как это работает</a>
+        </li>
+        <li>
+          <a href="404.html">404</a>
+        </li>
+        <li>
+          <a href="listing-list.html">Список объявлений</a>
+        </li>
+        <li>
+          <a href="text.html">Текстовая страница</a>
+        </li>
+        <li>
+          <a href="account.html">Личный кабинет</a>
+        </li>
+        <li>
+          <a href="listing-detail.html">Страница объявления</a>
+        </li>
+        <li>
+          <a href="listing-detail-non.html">Страница объявления без регистрации</a>
+        </li>
+        <li>
+          <a href="account-my.html">Мои объявления</a>
+        </li>
+        <li>
+          <a href="account-create-an.html">Создать объявление</a>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+.box-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+
+  .social-links {
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,115 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@@title</title>
+  <link rel="preload" href="fonts/Geologica-Light.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="fonts/Geologica-ExtraLight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Unbounded-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cygre-book.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /*
+      @font-face в шапке, сразу после preload: браузер начинает качать woff2
+      до style.css и не скачивает файл второй раз (url и crossorigin совпадают).
+      Запасной Arial подогнан по метрикам кириллицы, поэтому подмена почти не двигает текст.
+    */
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-Light.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica";
+      src: url("fonts/Geologica-ExtraLight.woff2") format("woff2");
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Unbounded";
+      src: url("fonts/Unbounded-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Cygre Book";
+      src: url("fonts/cygre-book.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 300;
+      font-style: normal;
+      size-adjust: 106.91%;
+      ascent-override: 91.2%;
+      descent-override: 25.72%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Geologica Fallback";
+      src: local("Arial");
+      font-weight: 200;
+      font-style: normal;
+      size-adjust: 104.92%;
+      ascent-override: 92.93%;
+      descent-override: 26.21%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Unbounded Fallback";
+      src: local("Arial");
+      font-weight: 500;
+      font-style: normal;
+      size-adjust: 142.88%;
+      ascent-override: 56.34%;
+      descent-override: 13.65%;
+      line-gap-override: 13.3%;
+    }
+
+    @font-face {
+      font-family: "Cygre Fallback";
+      src: local("Arial");
+      font-weight: 400;
+      font-style: normal;
+      size-adjust: 103.9%;
+      ascent-override: 77%;
+      descent-override: 19.25%;
+      line-gap-override: 8.66%;
+    }
+
+    :root {
+      --font-family: "Geologica", "Geologica Fallback", sans-serif;
+      --second-family: "Unbounded", "Unbounded Fallback", sans-serif;
+      --third-family: "Cygre Book", "Cygre Fallback", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+    }
+  </style>
+  <link href="css/normalize.min.css" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU"></script>
+  
+  <script src="js/jquery-3.7.1.min.js" defer></script>
+  <script src="js/jquery.validate.min.js" defer></script>
+  <script src="js/jquery.inputmask.min.js" defer></script>
+  <script src="js/swiper-bundle.min.js" defer></script>
+  <script src="js/fslightbox.js" defer></script>
+  <script type="module" src="js/imgLazy.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+  <!--<img img-lazy data-src="img/..." alt="..." >разметка для того чтобы картинка загружалась с оптимизацией только когда попадает в облость видимости при загрузке на img добавляется класс .Load при успехе удаляется при ошибке загрузки добаляется класс .load--error-->
+</head>
